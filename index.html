@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수능 논리력 — Part 3·4·5 주제문·순서·삽입 완전판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161210;--paper:#faf7f2;--cream:#f2ece0;--ivory:#ede6d4;
+  --gold:#b8840a;--gold-lt:#d4a832;
+  --rust:#8b2e12;--teal:#0f5c5c;--cobalt:#142e5c;--plum:#4a2060;--sage:#2e5c2e;
+  --border:#ddd5c0;--border-lt:#ede6d4;
+  --K:#142e5c;--S:#0f5c5c;--M:#8b2e12;--H:#4a2060;--G:#2e5c2e;
+  --K-bg:rgba(20,46,92,.07);--S-bg:rgba(15,92,92,.07);
+  --M-bg:rgba(139,46,18,.07);--H-bg:rgba(74,32,96,.07);--G-bg:rgba(46,92,46,.07);
+  --COG:#a07000;--COG-bg:rgba(200,160,0,.08);
+  --DIS:#c8005a;--DIS-bg:rgba(200,0,90,.07);
+  /* Part color codes */
+  --P3:#2e5c8b; --P3-bg:rgba(46,92,139,.07);
+  --P4:#5c2e8b; --P4-bg:rgba(92,46,139,.07);
+  --P5:#8b5c2e; --P5-bg:rgba(139,92,46,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── COVER ── */
+.cover{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:60px 40px;text-align:center;}
+.cover::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 40% at 20% 70%,rgba(46,92,139,.2) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 50% at 75% 25%,rgba(92,46,139,.18) 0%,transparent 60%),
+  radial-gradient(ellipse 30% 30% at 85% 80%,rgba(139,92,46,.15) 0%,transparent 60%),
+  repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(255,255,255,.02) 47px,rgba(255,255,255,.02) 48px);}
+.cover-inner{position:relative;max-width:920px;width:100%}
+.cover-series{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(184,132,10,.4);padding:6px 22px;margin-bottom:32px;}
+.cover h1{font-family:'Noto Serif KR',serif;font-size:clamp(26px,5vw,54px);color:#fff;font-weight:900;line-height:1.15;margin-bottom:12px;}
+.cover h1 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-lt)}
+.cover-sub{font-size:14px;color:rgba(255,255,255,.5);letter-spacing:.06em;margin-bottom:36px;}
+.part-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px;}
+.pb{padding:8px 20px;border:1.5px solid;font-size:12px;font-weight:700;letter-spacing:.06em;}
+.pb3{color:#7ab4ff;border-color:#7ab4ff}
+.pb4{color:#c4aaff;border-color:#c4aaff}
+.pb5{color:#ffcaaa;border-color:#ffcaaa}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:rgba(255,255,255,.06);width:100%;border:1px solid rgba(255,255,255,.08);}
+.toc a{background:rgba(0,0,0,.4);color:rgba(255,255,255,.6);text-decoration:none;padding:12px 14px;font-size:12px;transition:all .2s;display:block;}
+.toc a:hover{background:rgba(184,132,10,.15);color:var(--gold-lt)}
+.toc a span{display:block;font-size:9px;font-family:'IBM Plex Mono',monospace;opacity:.4;margin-bottom:3px;letter-spacing:.12em;text-transform:uppercase;}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;background:rgba(250,247,242,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:stretch;overflow-x:auto;padding:0 28px;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none}
+.nav-brand{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--gold);padding:0 18px 0 0;margin-right:12px;border-right:1px solid var(--border);display:flex;align-items:center;white-space:nowrap;flex-shrink:0;}
+.nav a{text-decoration:none;color:#777;font-size:11.5px;font-weight:500;padding:0 10px;display:flex;align-items:center;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .15s;min-height:46px;}
+.nav a:hover,.nav a.active{color:var(--ink);border-bottom-color:var(--gold)}
+.nav-sep{width:1px;background:var(--border);margin:10px 0;flex-shrink:0}
+
+/* ── LAYOUT ── */
+.page{max-width:1280px;margin:0 auto;padding:56px 36px}
+@media(max-width:640px){.page{padding:32px 18px}}
+
+/* ── SECTION HEADERS ── */
+.part-header{padding:32px;margin-bottom:0;position:relative;overflow:hidden;}
+.ph-p3{background:var(--P3);}.ph-p4{background:var(--P4);}.ph-p5{background:var(--P5);}
+.part-header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.12) 0%,transparent 70%);}
+.part-header .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:10px;position:relative}
+.part-header h2{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);color:#fff;margin-bottom:8px;position:relative}
+.part-header p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;position:relative;max-width:720px}
+
+.sec-head{border-top:2px solid var(--ink);padding-top:24px;margin-bottom:32px;margin-top:52px}
+.sec-head:first-of-type{margin-top:0}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;}
+.sec-head h3{font-family:'Noto Serif KR',serif;font-size:clamp(18px,2.5vw,26px);font-weight:700;margin-bottom:7px}
+.sec-head p{font-size:13px;color:#666;border-left:3px solid var(--gold);padding-left:12px;font-style:italic;line-height:1.6}
+
+/* ── PASSAGE CARD ── */
+.pcard{background:#fff;border:1px solid var(--border);margin-bottom:48px;box-shadow:0 1px 4px rgba(0,0,0,.05),0 8px 32px rgba(0,0,0,.04);}
+.pmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;background:var(--cream);border-bottom:1px solid var(--border);font-size:11.5px;}
+.pid{font-family:'IBM Plex Mono',monospace;color:#888;letter-spacing:.08em}
+.qbadge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:3px;letter-spacing:.05em;}
+.qb-topic{background:#d1ecf1;color:#0c5460}
+.qb-order{background:#e2d9f3;color:#4a1d7a}
+.qb-ins{background:#fde2e2;color:#7a1a1a}
+.signal-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;padding:2px 8px;letter-spacing:.08em;}
+.st-topic{background:var(--P3);color:#fff}
+.st-order{background:var(--P4);color:#fff}
+.st-ins{background:var(--P5);color:#fff}
+.macro-tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--G);font-family:'IBM Plex Mono',monospace;}
+
+.signal-bar{padding:8px 20px;background:var(--ivory);border-bottom:1px solid var(--border-lt);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sig-note{color:#666;font-style:italic;font-size:12px}
+
+.pbody{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:900px){.pbody{grid-template-columns:1fr}}
+.pcol-en{padding:20px 20px 16px;border-right:1px solid var(--border);}
+.pcol-kr{padding:20px 20px 16px;background:rgba(250,247,242,.5);}
+.en-text{font-family:'Noto Serif KR',serif;font-size:14.5px;line-height:2.1;color:#1a1410;}
+.kr-text{font-size:13.5px;line-height:2;color:#333;}
+
+/* Annotations */
+.ann{position:relative;cursor:pointer;border-radius:2px}
+.ann-K{background:var(--K-bg);border-bottom:2px solid var(--K)}
+.ann-S{background:var(--S-bg);border-bottom:2px solid var(--S)}
+.ann-M{background:var(--M-bg);border-bottom:2px solid var(--M)}
+.ann-H{background:var(--H-bg);border-bottom:2px solid var(--H)}
+.ann-G{background:var(--G-bg);border-bottom:2px solid var(--G)}
+.ann-COG{background:var(--COG-bg);border-bottom:2px solid var(--COG)}
+.ann-DIS{background:var(--DIS-bg);border-bottom:2px solid var(--DIS)}
+.ann:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:0;background:var(--ink);color:#fff;font-size:11px;padding:7px 11px;width:250px;line-height:1.5;z-index:50;pointer-events:none;white-space:normal;font-family:'Noto Sans KR',sans-serif;font-style:normal;border-radius:2px;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+
+/* ── TOPIC: Key Word + Direction ── */
+.topic-kd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;border:1px solid var(--border)}
+.kd-side{padding:12px 14px;font-size:12.5px}
+.kd-key{background:var(--P3-bg);border-right:1px solid var(--border)}
+.kd-dir{background:var(--G-bg)}
+.kd-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:4px}
+.kd-key .kd-lbl{color:var(--P3)}
+.kd-dir .kd-lbl{color:var(--G)}
+.kd-content{color:#333;line-height:1.5}
+.kd-answer{background:rgba(15,92,92,.08);border:1.5px solid var(--teal);padding:8px 12px;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--teal)}
+
+/* ── ORDER: Order blocks ── */
+.given-passage{padding:16px;background:#fff;border:1px solid var(--border);margin:16px 0;font-family:'Noto Serif KR',serif;font-size:14px;line-height:2;position:relative}
+.given-passage::before{content:'주어진 글';position:absolute;top:-9px;left:12px;background:var(--P4);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:.1em}
+.order-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(max-width:640px){.order-grid{grid-template-columns:1fr}}
+.oblock{border:1.5px solid var(--border);padding:14px;background:#fff;position:relative}
+.oblock-lbl{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--P4);margin-bottom:8px;display:block;line-height:1}
+.oblock-conn{position:absolute;top:-10px;left:12px;background:var(--ink);color:var(--gold-lt);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:.08em}
+.oblock-text{font-family:'Noto Serif KR',serif;font-size:13px;line-height:1.9;color:#333}
+
+/* Coherence map */
+.cmap{background:#fff;border:1px solid var(--border);padding:18px;margin:14px 0}
+.cmap-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.cmap-flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:0}
+.cn{flex:1;min-width:110px;padding:10px 12px;border:1.5px solid var(--border);position:relative}
+.cn-lead{border-color:var(--cobalt)}.cn-lead .cnl{color:var(--cobalt)}
+.cn-c{border-color:var(--M)}.cn-c .cnl{color:var(--M)}
+.cn-a{border-color:var(--P4)}.cn-a .cnl{color:var(--P4)}
+.cn-b{border-color:var(--sage)}.cn-b .cnl{color:var(--sage)}
+.cnl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px}
+.cn-body{font-size:12px;line-height:1.5;color:#333}
+.cmap-arr{display:flex;align-items:center;padding:0 6px;color:var(--gold);font-weight:700;font-size:14px}
+
+/* ORDER decision table */
+.order-dec{margin-top:12px;border:1px solid var(--border);font-size:12px;overflow:hidden}
+.od-hd{background:var(--P4);color:#fff;padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.od-row{display:grid;grid-template-columns:60px 80px 1fr;border-bottom:1px solid var(--border);padding:7px 10px;gap:10px}
+.od-row:last-child{border:none}
+.od-pos{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--P4)}
+.od-ans{font-weight:700}.od-ans.ok{color:var(--sage)}.od-ans.no{color:var(--rust);text-decoration:line-through}
+.od-reason{color:#444;line-height:1.5}
+
+/* ── INSERT: markers ── */
+.given-sent{background:var(--ink);color:#fff;padding:14px 18px;margin:16px 0;font-family:'Noto Serif KR',serif;font-size:14px;line-height:1.9;position:relative}
+.given-sent::before{content:'주어진 문장';position:absolute;top:-9px;left:14px;background:var(--P5);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:.1em}
+.ins-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--P5);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;vertical-align:middle;margin:0 3px;cursor:pointer;transition:all .15s;border-radius:2px}
+.ins-mark:hover,.ins-mark.chosen{background:var(--sage)}
+
+/* INSERT hint table */
+.ins-hints{border:1px solid var(--border);font-size:12px;margin-top:12px;overflow:hidden}
+.ins-hd{background:var(--P5);color:#fff;padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.ins-row{display:grid;grid-template-columns:90px 1fr 1fr;border-bottom:1px solid var(--border);padding:7px 10px;gap:10px;font-size:12px}
+.ins-row:last-child{border:none}
+.ins-hint-type{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--P5)}
+.ins-pos{font-weight:700}.ins-pos.ok{color:var(--sage)}.ins-pos.no{color:var(--rust)}
+
+/* ── ANALYSIS ── */
+.analysis{padding:0 20px 18px;border-top:1px solid var(--border-lt)}
+.tab-nav{display:flex;gap:0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tab-nav::-webkit-scrollbar{display:none}
+.tbtn{padding:9px 13px;font-size:11.5px;font-weight:700;cursor:pointer;border:none;background:none;color:#888;border-bottom:2.5px solid transparent;transition:all .15s;white-space:nowrap;font-family:'Noto Sans KR',sans-serif;}
+.tbtn:hover{color:var(--ink)}.tbtn.on{color:var(--ink);border-bottom-color:var(--gold)}
+.tab-pane{display:none;padding-top:12px}.tab-pane.on{display:block}
+.prop-list{list-style:none;margin-top:6px}
+.prop-list li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:4px 0;border-bottom:1px dashed var(--border-lt);font-size:12.5px;align-items:start;}
+.prop-list li:last-child{border:none}
+.pln{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#bbb;margin-top:2px;}
+.pl-macro{font-weight:700;color:var(--K)}.pl-macro .pln{color:var(--K)}
+.pl-badge{font-size:9px;font-family:'IBM Plex Mono',monospace;font-weight:700;padding:1px 5px;background:var(--teal);color:#fff;border-radius:2px;vertical-align:middle;margin-left:4px;}
+.coh-list{list-style:none;margin-top:6px}
+.coh-item{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(74,32,96,.12);font-size:12.5px;align-items:start;}
+.coh-item:last-child{border:none}
+.coh-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--H);text-transform:uppercase;letter-spacing:.06em;text-align:right;padding-right:8px;border-right:2px solid rgba(74,32,96,.2);padding-top:2px;}
+.coh-body{color:#333;line-height:1.6}
+.meta-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.meta-tbl th{background:var(--M-bg);padding:5px 8px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--M);border-bottom:2px solid rgba(139,46,18,.2);}
+.meta-tbl td{padding:5px 8px;border-bottom:1px solid rgba(139,46,18,.1);vertical-align:top;}
+.mk{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--M);font-size:11px}
+.mtype{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;}
+.mt-tr{background:#fef3cd;color:#7a5000}.mt-fr{background:#fde8e8;color:#7a1a1a}
+.mt-hd{background:#e8f0fe;color:#142e5c}.mt-bo{background:#e8fef0;color:#1a7a3a}
+.mt-en{background:#fee8f0;color:#7a1a5a}.mt-at{background:#f0e8fe;color:#4a2060}
+.cog-block{padding:12px 14px;background:var(--COG-bg);border-left:3px solid var(--COG);margin-top:10px;font-size:12.5px}
+.cog-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--COG);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.dis-block{padding:12px 14px;background:var(--DIS-bg);border-left:3px solid var(--DIS);margin-top:10px;font-size:12.5px}
+.dis-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--DIS);letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:640px){.flow-grid{grid-template-columns:1fr}}
+.flow-item{background:var(--cream);border:1px solid var(--border);padding:10px 12px;font-size:12px}
+.flow-num{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+.flow-en{font-family:'Noto Serif KR',serif;font-size:12.5px;margin-bottom:3px;color:#1a1410}
+.flow-kr{font-size:12px;color:#555;margin-bottom:4px}
+.flow-dev{font-size:11px;background:#fff;border:1px solid var(--border-lt);padding:3px 7px;color:#444;line-height:1.5}
+.dev-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--H);margin-right:3px}
+.macro-flow-wrap{padding:12px 20px;border-top:1px solid var(--border-lt);background:rgba(46,92,46,.04);}
+.mfw-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--G);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;}
+.macro-steps{display:flex;gap:0;flex-wrap:wrap}
+.mstep{flex:1;min-width:100px;background:#fff;border:1px solid var(--border);border-right:none;padding:8px 10px;position:relative;font-size:11.5px}
+.mstep:last-child{border-right:1px solid var(--border)}
+.mstep::after{content:'▶';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--G);z-index:1;background:var(--paper);padding:2px 0}
+.mstep:last-child::after{display:none}
+.mstep-lbl{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;color:var(--G);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:3px}
+.mstep-body{color:#444;line-height:1.4;font-size:11px}
+
+/* Q Box */
+.qbox{padding:16px 20px;border-top:1px solid var(--border);background:var(--cream);}
+.qbox-type{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#999;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.opts{list-style:none;display:flex;flex-direction:column;gap:5px}
+.opt{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;padding:7px 12px;border:1.5px solid transparent;background:#fff;cursor:pointer;transition:all .15s;line-height:1.5;}
+.opt:hover{border-color:var(--gold);background:#fffdf5}
+.opt.correct{border-color:var(--sage);background:var(--G-bg)}
+.opt.wrong{border-color:var(--rust);background:var(--M-bg);text-decoration:line-through;opacity:.6}
+.on{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;min-width:18px;color:#888;margin-top:1px}
+.opt.correct .on{color:var(--G)}.opt.wrong .on{color:var(--M)}
+.ans-reveal{margin-top:10px;padding:12px 14px;background:rgba(46,92,46,.07);border-left:3px solid var(--sage);font-size:12.5px;display:none;line-height:1.7}
+.ans-reveal.show{display:block}
+.ans-reveal strong{color:var(--sage)}
+.show-btn{display:block;width:100%;margin-top:8px;padding:8px;border:1.5px dashed var(--sage);background:none;color:var(--sage);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.08em;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+.show-btn:hover{background:var(--G-bg)}
+.vocab-section{padding:0 20px 12px;border-top:1px solid var(--border-lt)}
+.vocab-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888;letter-spacing:.18em;text-transform:uppercase;padding:9px 0 6px;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:3px}
+.vi{display:grid;grid-template-columns:auto 1fr;border:1px solid var(--border-lt);overflow:hidden;font-size:12px}
+.vw{padding:5px 9px;background:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;border-right:1px solid var(--border-lt);white-space:nowrap}
+.vm{padding:5px 9px;color:#444}
+
+/* Checklist */
+.checklist{background:var(--ink);color:#fff;padding:36px;margin-top:40px;position:relative;overflow:hidden}
+.checklist::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(184,132,10,.18) 0%,transparent 70%)}
+.cl-eye{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;position:relative}
+.cl-title{font-family:'Playfair Display',serif;font-size:clamp(18px,2.5vw,24px);color:#fff;margin-bottom:20px;position:relative}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;position:relative}
+.cl-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:16px}
+.cl-step{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:5px}
+.cl-name{font-size:14px;font-weight:700;margin-bottom:6px;color:#fff}
+.cl-desc{font-size:12px;color:rgba(255,255,255,.65);line-height:1.6}
+
+footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;padding:36px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;margin-top:80px}
+footer strong{color:var(--gold);font-size:13px;display:block;margin-bottom:8px}
+footer a{color:var(--gold);text-decoration:none}
+
+
+/* ── EXCLUSIVE 이론 패널 (추가) ── */
+.ex-ch{background:var(--ink);color:#fff;padding:0;margin-bottom:16px;overflow:hidden;}
+.ex-ch-head{padding:18px 24px;position:relative;overflow:hidden;}
+.ex-ch-head::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(184,132,10,.18) 0%,transparent 70%);}
+.ex-ch-eye{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;position:relative;}
+.ex-ch-head h3{font-family:'Playfair Display',serif;font-size:clamp(16px,2.2vw,22px);color:#fff;margin-bottom:6px;position:relative;}
+.ex-ch-head p{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.7;position:relative;max-width:700px;}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;}
+.ex-card{padding:16px 18px;border-right:1px solid rgba(255,255,255,.07);border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);}
+.ex-card:last-child{border-right:none;}
+.ex-card h4{font-size:13px;margin-bottom:8px;color:#fff;}
+.ex-card p{font-size:12px;color:rgba(255,255,255,.65);line-height:1.75;}
+.ex-card strong{color:var(--gold-lt);}
+.ex-pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 7px;border-radius:2px;margin:2px 2px 0 0;vertical-align:middle;}
+.ex-pill-cog{background:rgba(26,58,107,.3);color:#8ab4ff;border:1px solid rgba(138,180,255,.25);}
+.ex-pill-dis{background:rgba(92,26,107,.3);color:#c8aaff;border:1px solid rgba(200,170,255,.25);}
+.ex-pill-info{background:rgba(26,107,58,.3);color:#80ffb0;border:1px solid rgba(128,255,176,.25);}
+.ex-pill-rhet{background:rgba(107,26,26,.3);color:#ffaaaa;border:1px solid rgba(255,170,170,.25);}
+.ex-pill-neuro{background:rgba(107,92,26,.3);color:#ffe080;border:1px solid rgba(255,224,128,.25);}
+.ex-pill-comp{background:rgba(58,26,107,.3);color:#b0a0ff;border:1px solid rgba(176,160,255,.25);}
+.ex-pill-exam{background:rgba(107,26,74,.3);color:#ffaacc;border:1px solid rgba(255,170,204,.25);}
+.ex-footer-bar{padding:10px 18px;border-top:1px solid rgba(255,255,255,.07);background:rgba(184,132,10,.07);font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.6;}
+.ex-footer-bar strong{color:var(--gold);}
+
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover" id="top">
+  <div class="cover-inner">
+    <div class="cover-series">수능 논리력 완전판 · Part 3·4·5 통합</div>
+    <h1>주제문 · 순서 · 삽입<br><em>완전 해부</em></h1>
+    <p class="cover-sub">19개 주제문 + 10개 순서 + 13개 삽입 + Halliday 결속 완전 추적</p>
+    <div class="part-badges">
+      <span class="pb pb3">🔵 Part 3 · 주제문 (Topic+Direction)</span>
+      <span class="pb pb4">🟣 Part 4 · 문장 순서 (Coherence Relation)</span>
+      <span class="pb pb5">🟠 Part 5 · 문장 삽입 (Cohesion Clue)</span>
+    </div>
+    <nav class="toc">
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('theory3');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>Part 3</span>주제문 전략</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('t01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>T01</span>관광 역사</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('t02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>T02</span>우월 편향</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('t03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>T03</span>다양성 효과</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('t04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>T04</span>구강 건강</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('t05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>T05</span>수면 역할</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('theory4');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>Part 4</span>순서 전략</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('o01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>O01</span>광물 형성</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('o02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>O02</span>시계 발명</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('o03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>O03</span>분업 생산성</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('o04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>O04</span>결정 구조</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('o05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>O05</span>기타 소리</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('theory5');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>Part 5</span>삽입 전략</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('i01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>I01</span>탄수화물</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('i02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>I02</span>Halo효과</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('i03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>I03</span>변화의 속도</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('i04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>I04</span>호기심 감소</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('i05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>I05</span>마찰력</a>
+    </nav>
+  </div>
+</div>
+
+<nav class="nav">
+  <span class="nav-brand">Part 3·4·5</span>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('theory3');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">주제</a>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('t01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">T01</a><a href="javascript:void(0)" onclick="var el=document.getElementById('t02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">T02</a><a href="javascript:void(0)" onclick="var el=document.getElementById('t03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">T03</a><a href="javascript:void(0)" onclick="var el=document.getElementById('t04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">T04</a><a href="javascript:void(0)" onclick="var el=document.getElementById('t05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">T05</a>
+  <div class="nav-sep"></div>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('theory4');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">순서</a>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('o01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">O01</a><a href="javascript:void(0)" onclick="var el=document.getElementById('o02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">O02</a><a href="javascript:void(0)" onclick="var el=document.getElementById('o03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">O03</a><a href="javascript:void(0)" onclick="var el=document.getElementById('o04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">O04</a><a href="javascript:void(0)" onclick="var el=document.getElementById('o05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">O05</a>
+  <div class="nav-sep"></div>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('theory5');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">삽입</a>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('i01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">I01</a><a href="javascript:void(0)" onclick="var el=document.getElementById('i02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">I02</a><a href="javascript:void(0)" onclick="var el=document.getElementById('i03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">I03</a><a href="javascript:void(0)" onclick="var el=document.getElementById('i04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">I04</a><a href="javascript:void(0)" onclick="var el=document.getElementById('i05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">I05</a>
+</nav>
+
+<!-- ═══════════════════════════════════
+  PART 3 · 주제문
+═══════════════════════════════════ -->
+<div id="theory3" class="part-header ph-p3">
+  <div class="eyebrow">Part 3 · Topic Sentence</div>
+  <h2>주제 = 핵심 소재(Topic) + 필자의 방향(Direction)</h2>
+  <p>글 전체의 흐름을 조망하고 핵심을 간파하라. Key Word가 무엇인지, 그것에 대해 필자가 어떤 방향성을 제시하는지를 합쳐야 주제가 완성된다. Too Broad·Too Specific·Irrelevant·Contradictory 4가지 오답 패턴을 소거하라.</p>
+</div>
+
+<section class="page">
+  <!-- T01: Tourism History -->
+  <div class="sec-head" id="t01" style="margin-top:0">
+    <div class="sec-num">Topic 01 · 관광의 역사적 발전</div>
+    <h3>사회경제 발전 → 여가 시간 → 교통 발달 → 관광 성장</h3>
+    <p>인과 연쇄(C→E chain). 주제 = "사회경제 발전이 현대 관광의 성장을 이끌었다"</p>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">TOPIC-01</span><span class="qbadge qb-topic">주제</span><span class="macro-tag">🗺 C→E chain</span></div>
+    <div class="signal-bar"><span class="signal-tag st-topic">KEY: socioeconomic + tourism growth</span><span class="sig-note">social/economic 발전 → 여가/교통 → 관광 산업 성장 = 인과 연쇄</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          <span class="ann ann-G" data-tip="【Macro Hook】 사회경제 상황 개선 = 인과 연쇄의 출발점">As the social and economic situation of countries got better, wage levels and working conditions improved.</span>
+          Gradually people were given more time off.
+          <span class="ann ann-K" data-tip="【Kintsch · 인과 명제】 IMPROVE(transport) → CHEAPER/FASTER → ACCESS(places) = 관광 가능성 증가의 핵심 변수">At the same time, forms of transport improved and it became faster and cheaper to get to places.</span>
+          <span class="ann ann-H" data-tip="【Halliday · Lexical Collocation】 industrial revolution + railways + hotels = 관광 산업 의미장 형성">England's industrial revolution led to many of these changes. Railways, in the nineteenth century, opened up now famous seaside resorts such as Blackpool and Brighton. With the railways came many large hotels.</span>
+          <span class="ann ann-M" data-tip="【Metadiscourse Evidence】 'for example' = 캐나다 사례로 일반론(철도→관광) 구체화">In Canada, for example, the new coast-to-coast railway system made possible the building of such famous hotels as Banff Springs and Chateau Frontenac in Quebec. As air transport became common, even greater numbers of people were able to travel. Today tourism is a massive industry that includes all these various forms of transport.</span>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          나라들의 사회·경제 상황이 좋아지면서 임금과 근로 조건이 개선되었다. 점차 사람들은 더 많은 휴가를 얻었다. 동시에 교통수단이 발전해 장소 이동이 더 빠르고 저렴해졌다. 영국의 산업혁명이 이러한 많은 변화를 이끌었다. 19세기 철도는 블랙풀·브라이턴 같은 해안 휴양지를 개방했다. 항공 교통이 보편화되면서 훨씬 더 많은 사람들이 여행할 수 있게 되었다. 오늘날 관광은 이 다양한 교통 형태를 모두 포함하는 거대 산업이다.
+        </div>
+        <div class="topic-kd">
+          <div class="kd-side kd-key">
+            <span class="kd-lbl">Key Word (Topic)</span>
+            <div class="kd-content">tourism / modern travel / 관광</div>
+          </div>
+          <div class="kd-side kd-dir">
+            <span class="kd-lbl">Direction (Focus)</span>
+            <div class="kd-content">사회경제 발전 → 성장·발전 가능해짐</div>
+          </div>
+        </div>
+        <div class="kd-answer">📌 주제: social and economic development → growth of modern tourism</div>
+      </div>
+    </div>
+    <div class="analysis">
+      <div class="tab-nav" id="navt01">
+        <button class="tbtn on" onclick="tab('t01','k',this)">🔵 Kintsch</button>
+        <button class="tbtn" onclick="tab('t01','f',this)">📋 Flow</button>
+        <button class="tbtn" onclick="tab('t01','w',this)">❌ 오답</button>
+      </div>
+      <div id="t01-k" class="tab-pane on">
+        <ul class="prop-list">
+          <li><span class="pln">P1</span><span>IMPROVE(socioeconomic) → IMPROVE(wages, conditions)</span></li>
+          <li><span class="pln">P2</span><span>IMPROVE(transport) → FASTER+CHEAPER(travel)</span></li>
+          <li><span class="pln">P3</span><span>LEAD-TO(industrial-revolution, railways+resorts)</span></li>
+          <li><span class="pln">P4</span><span>ENABLE(air-transport, more-people, travel)</span></li>
+          <li class="pl-macro"><span class="pln">M</span><span>GROW(tourism) BECAUSE DEVELOP(socioeconomic+transport) <span class="pl-badge">거시명제</span></span></li>
+        </ul>
+      </div>
+      <div id="t01-f" class="tab-pane">
+        <div class="flow-grid">
+          <div class="flow-item"><span class="flow-num">C1: 사회경제 발전</span><div class="flow-en">wage + working conditions improved</div><div class="flow-dev"><span class="dev-tag">Collocation</span>socioeconomic + improvement = 관광 발전 의미장</div></div>
+          <div class="flow-item"><span class="flow-num">C2: 교통 발달</span><div class="flow-en">transport improved → faster + cheaper</div><div class="flow-dev"><span class="dev-tag">Conjunction</span>At the same time = 병렬 원인 추가</div></div>
+          <div class="flow-item"><span class="flow-num">E1: 철도 효과</span><div class="flow-en">Railways → seaside resorts + hotels</div><div class="flow-dev"><span class="dev-tag">Hyponymy</span>transport → railways(하위) → 사례(Blackpool)</div></div>
+          <div class="flow-item"><span class="flow-num">E2: 최종 결론</span><div class="flow-en">Today tourism = massive industry</div><div class="flow-dev"><span class="dev-tag">Shell Noun</span>'industry' = 관광 발전 전체 결과 압축</div></div>
+        </div>
+      </div>
+      <div id="t01-w" class="tab-pane">
+        <div style="font-size:12.5px;color:#333;line-height:1.7;padding:10px;background:var(--K-bg);border-radius:2px">
+          <strong>Too Narrow:</strong> "철도가 영국 관광을 발전시켰다" — 영국 사례만 포함, 캐나다·항공 제외<br>
+          <strong>Too Broad:</strong> "경제 발전이 인류의 삶을 바꿨다" — 관광에 특정되지 않음<br>
+          <strong>Virus Code:</strong> "산업혁명의 사회적 영향" — industrial revolution 단어 사용했지만 tourism이 핵심 소재
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">다음 글의 주제로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>impact of the industrial revolution on working conditions</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>importance of railways for economic development</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>how socioeconomic progress enabled the growth of modern tourism</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>differences between tourism in England and Canada</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>the role of air transport in today's economy</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③</strong> — 거시명제: DEVELOP(socioeconomic+transport) → GROW(tourism). ①②⑤ Too Narrow: 일부만 포함. ④ Mismatching: 비교가 주제가 아님</div>
+    </div>
+  </div>
+
+  <!-- T02: Lake Wobegon Effect -->
+  <div class="sec-head" id="t02">
+    <div class="sec-num">Topic 02 · 우월 편향 (Lake Wobegon Effect)</div>
+    <h3>대부분의 사람들이 자신이 평균 이상이라고 믿는 현상</h3>
+    <p>현상 제시 → 명명(Lake Wobegon) → 보편성 강조. 주제 = "사람들이 자신의 능력을 과대평가하는 심리적 편향"</p>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">TOPIC-02</span><span class="qbadge qb-topic">주제</span><span class="macro-tag">🗺 현상 정의</span></div>
+    <div class="signal-bar"><span class="signal-tag st-topic">KEY: above average belief / self-serving bias</span><span class="sig-note">사례 나열(지능·공정·편견·운전) → 일반화 → 명명(Lake Wobegon)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          <span class="ann ann-K" data-tip="【Kintsch 거시명제】 BELIEVE(people, possess-desirable, free-of-undesirable) = 자기 이상화 편향의 핵심 명제">We tend to believe that we possess a host of socially desirable characteristics, and that we are free of most of those that are socially undesirable.</span>
+          <span class="ann ann-M" data-tip="【Metadiscourse Evidence】 For example = 구체 사례 나열. 지능·공정성·편견·운전 = 모두 같은 편향의 Hyponymy">For example, a large majority of the general public thinks that they are more intelligent, more fair-minded, less prejudiced, and more skilled behind the wheel of an automobile than the average person.</span>
+          <span class="ann ann-H" data-tip="【Halliday Reference + Shell Noun】 'This phenomenon' = 앞 내용 전체 지시. 'so reliable and ubiquitous' = Booster로 현상의 보편성 강조">This phenomenon is so reliable and ubiquitous that it has come to be known as the "Lake Wobegon effect," after Garrison Keillor's fictional community where "the women are strong, the men are good-looking, and all the children are above average."</span>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          우리는 우리 자신이 사회적으로 바람직한 특성을 많이 지니고 있으며, 바람직하지 않은 특성은 대부분 없다고 믿는 경향이 있다. 대다수의 일반인들은 자신이 평균적인 사람보다 더 지적이고, 더 공정하고, 편견이 적고, 운전을 더 잘한다고 생각한다. 이 현상은 매우 신뢰할 수 있고 보편적이어서 "레이크 워비건 효과"로 알려지게 되었다.
+        </div>
+        <div class="topic-kd">
+          <div class="kd-side kd-key"><span class="kd-lbl">Topic</span><div class="kd-content">people's self-assessment / 자기 평가</div></div>
+          <div class="kd-side kd-dir"><span class="kd-lbl">Direction</span><div class="kd-content">above average 과대평가 경향</div></div>
+        </div>
+        <div class="kd-answer">📌 주제: tendency to overestimate one's abilities and desirable traits</div>
+        <div class="cog-block" style="margin-top:10px">
+          <div class="cog-title">🟡 인지언어학 — Self-Serving Bias Frame</div>
+          <div class="cog-body">Lake Wobegon 명명 = 허구 공동체를 통한 비유적 개념화. "above average" = 수학적 불가능(모두가 평균 이상일 수 없음)을 비유로 폭로. Frame: 자기 개념(self-concept) = 우월 편향 프레임.</div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">다음 글의 주제로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>cultural differences in self-evaluation across countries</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>how intelligence tests measure human abilities</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>the widespread tendency to view oneself as above average</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>importance of self-confidence in achieving success</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>reasons why people become prejudiced against others</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③</strong> — "believe we possess desirable characteristics" + "more intelligent/fair than average" = "자신을 평균 이상으로 보는 경향"<br>④Too Broad: 자신감 일반 ｜ ⑤Mismatching: 편견의 원인은 논점 아님</div>
+    </div>
+  </div>
+
+  <!-- T03-T05 compact -->
+  <div class="sec-head" id="t03">
+    <div class="sec-num">Topic 03 · 노동 다양성의 양면성</div>
+    <h3>다양성 → 긍정(지식 전파) + 부정(거래 비용 증가) → 최적 수준 존재</h3>
+    <p>주제 = "노동력 다양성은 긍정적 효과와 부정적 효과를 함께 가진다"</p>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">TOPIC-03</span><span class="qbadge qb-topic">주제</span><span class="macro-tag">🗺 대조 (양면성)</span></div>
+    <div class="signal-bar"><span class="signal-tag st-topic">KEY: diversity + dual effect</span><span class="sig-note">positive(지식 전파) → "only up to a certain degree" → negative(거래 비용) = 양면성 구조</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          The interaction of workers from different cultural backgrounds with the host population might increase productivity due to positive externalities like
+          <span class="ann ann-K" data-tip="【Kintsch P1+】 INCREASE(productivity) BECAUSE knowledge-spillovers = 다양성의 긍정적 효과 명제">knowledge spillovers.</span>
+          <span class="ann ann-M" data-tip="【Metadiscourse Frame marker】 'only up to a certain degree' = 조건적 한계 표시 = 반전 예고 (양면성 구조의 변곡점)">This is only an advantage up to a certain degree.</span>
+          When the variety of backgrounds is too large,
+          <span class="ann ann-K" data-tip="【Kintsch P2-】 CAUSE(fractionalization, excessive-transaction-costs) → LOWER(productivity) = 다양성의 부정적 효과 명제">fractionalization may cause excessive transaction costs for communication, which may lower productivity.</span>
+          Diversity not only impacts the labour market, but may also affect the quality of life in a location. A tolerant native population may value a multicultural city or region as an interesting and diverse place to live and work.
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">다른 문화적 배경을 가진 노동자들의 상호작용은 지식 전파 같은 긍정적 외부 효과로 생산성을 높일 수 있다. 하지만 이는 어느 정도까지만 이점이다. 다양성이 너무 크면 파편화가 과도한 거래 비용을 초래해 생산성을 낮출 수 있다. 다양성은 노동 시장뿐 아니라 생활 질에도 영향을 준다.
+          <div class="topic-kd">
+            <div class="kd-side kd-key"><span class="kd-lbl">Topic</span><div class="kd-content">workforce diversity / 노동 다양성</div></div>
+            <div class="kd-side kd-dir"><span class="kd-lbl">Direction</span><div class="kd-content">양면성 — 긍정+부정 효과 공존</div></div>
+          </div>
+          <div class="kd-answer">📌 주제: dual effects of workforce diversity on productivity</div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">주제로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>need for cultural tolerance in a multicultural society</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>benefits of hiring workers from diverse backgrounds</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>positive and negative effects of workforce diversity</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>ways to reduce communication costs in multinational companies</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>relationship between immigration and economic growth</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③</strong> — 양면성: positive(지식 전파) + negative(거래 비용) = "dual effects"<br>②Too Narrow: 긍정 효과만 ｜ ④Too Narrow: 거래 비용만 ｜ ⑤Mismatching: immigration이 주제 아님</div>
+    </div>
+  </div>
+
+  <div class="sec-head" id="t04">
+    <div class="sec-num">Topic 04 · 구강 건강 = 전신 건강의 지표</div>
+    <h3>입 = 전신의 관문 → 구강 건강 = 전신 건강의 반영</h3>
+    <p>주제 = "구강 건강이 전반적인 신체 건강에 중요한 영향을 미친다"</p>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">TOPIC-04</span><span class="qbadge qb-topic">주제</span><span class="macro-tag">🗺 C→E (인과)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          <span class="ann ann-G" data-tip="【Macro Hook】 입 = 전신의 관문 = 주제의 프레임 설정">Nearly everything has to go through your mouth to get to the rest of you, from food and air to bacteria and viruses.</span>
+          A healthy mouth can help your body get what it needs and prevent it from harm—with adequate space for air to travel to your lungs, and healthy teeth and gums that prevent harmful microorganisms from entering your bloodstream. From the moment you are created, oral health affects every aspect of your life.
+          <span class="ann ann-K" data-tip="【Kintsch 거시명제】 REFLECT(oral-health, whole-body-health) = 빙산의 일각 은유. 입 = 몸 전체 상태의 거울">What happens in the mouth is usually just the tip of the iceberg and a reflection of what is happening in the rest of the body.</span>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">음식, 공기에서 세균, 바이러스까지 거의 모든 것이 입을 통해 나머지 몸으로 들어간다. 건강한 입은 몸이 필요한 것을 얻고 해로움을 방지하도록 도와준다. 태어나는 순간부터 구강 건강은 삶의 모든 측면에 영향을 미친다. 입에서 일어나는 일은 보통 빙산의 일각이자 나머지 몸에서 일어나는 일의 반영이다.
+          <div class="topic-kd">
+            <div class="kd-side kd-key"><span class="kd-lbl">Topic</span><div class="kd-content">oral health / 구강 건강</div></div>
+            <div class="kd-side kd-dir"><span class="kd-lbl">Direction</span><div class="kd-content">전신 건강과의 연결 = 반영·지표</div></div>
+          </div>
+          <div class="kd-answer">📌 주제: oral health as a reflection of overall bodily health</div>
+          <div class="cog-block" style="margin-top:8px">
+            <div class="cog-title">🟡 인지언어학 — Metonymy (입=관문)</div>
+            <div class="cog-body">"tip of the iceberg" = 빙산 은유: 표면의 구강 문제 = 내부 전신 질환의 일부. "reflection" = 거울 은유: 입 = 몸의 상태를 비추는 거울. 두 은유가 거시명제를 시각화.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">주제로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>importance of brushing teeth for preventing tooth decay</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>how bacteria in the mouth spread to other organs</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>significance of oral health for overall physical well-being</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>connection between diet and dental health</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>methods to prevent bacteria from entering the bloodstream</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③</strong> — "affects every aspect of your life" + "reflection of what is happening in the rest of the body" = "oral health → overall well-being"<br>①②④⑤ Too Narrow: 부분적 측면만</div>
+    </div>
+  </div>
+
+  <div class="sec-head" id="t05">
+    <div class="sec-num">Topic 05 · 수면 = 능동적 처리 과정</div>
+    <h3>통념(수면=휴식) → But(연구 결과) → 수면=능동적 과업</h3>
+    <p>주제 = "수면은 단순한 휴식이 아닌 중요한 신체·정신 기능을 수행하는 능동적 기간이다"</p>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">TOPIC-05</span><span class="qbadge qb-topic">주제</span><span class="macro-tag">🗺 M→T (통념-비판)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          <span class="ann ann-M" data-tip="【Metadiscourse Concession】 'merely' = Hedge. 수면을 과소평가하는 통념 제시. 'But research reveals' = Rebuttal 예고">Many people view sleep as merely a "down time" when their brain shuts off and their body rests.</span>
+          In a rush to meet work, school, family, or household responsibilities, people cut back on their sleep, thinking it won't be a problem, because all of these other activities seem much 
+
+<!-- ══ EXCLUSIVE 이론 업그레이드 ══ -->
+
+<div class="ex-ch">
+  <div class="ex-ch-head">
+    <div class="ex-ch-eye">🔵 주제문 전용 · Anderson / Macro-rules / RST / Hoey / Labov</div>
+    <h3>주제 = 거시명제를 찾는 과정 — Macro-rules 3단계가 전부다</h3>
+    <p>지문의 수많은 미시 명제들을 삭제-일반화-구성으로 압축하면 하나의 거시명제(주제)가 도출된다.</p>
+  </div>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <h4>Anderson 형식 스키마 — 주제 예측</h4>
+      <p>형식 스키마: 글의 구조 패턴에 대한 지식. 첫 두 문장만 보고 패턴 예측 가능.<br><br>
+      M-T(통념-비판): 첫 문장 통념 → 주제는 반박 방향<br>
+      P-S(문제-해결): 첫 문장 Problem → 주제는 Solution<br>
+      C-E(인과): 첫 문장 원인 → 주제는 결과 또는 메커니즘<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 형식 스키마 체화 → 주제 예측 → 읽기 속도 30% 단축.</p>
+    </div>
+    <div class="ex-card">
+      <h4>RST + Labov — Nucleus & 평가 구간</h4>
+      <p><strong>Nucleus 추출</strong>: Evidence·Elaboration·Concession = Satellite → 가볍게 훑기. Thesis·Solution = Nucleus → 집중.<br><br>
+      <strong>Labov 평가 구간</strong>: Indeed/Clearly/What is crucial = 정보 밀도 최고 지점. 주제 = 이 구간의 압축.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 평가 표지 문장 = 주제의 지향점. Too Broad/Narrow 소거 후 이 문장의 Paraphrasing 선지 선택.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Hoey SPSE + van Dijk Superstructure</h4>
+      <p><strong>SPSE 패턴</strong>: 주제 = Solution+Evaluation 지역의 압축. Problem에 낚이면 Too Narrow.<br><br>
+      <strong>van Dijk 상위구조</strong>: 실험 지문 = [배경→가설→실험→결과→시사점]. 결과·시사점 지역 = 주제.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 장르 파악 → 주제가 위치할 구조적 지역 예측 → 스캔 독해로 30초 내 주제 도출.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Gavrilov + Chomsky — 주제 선지 소거</h4>
+      <p><strong>Too Broad 오답</strong>: 지문보다 큰 바구니. Rumelhart 스키마 왜곡에 의해 자신의 배경지식과 일치하는 선지를 고름.<br><br>
+      <strong>Too Narrow 오답</strong>: 지문 예시·사례만 포함. 첫 문장 또는 특정 단락의 소재로 제한.<br><br>
+      <strong>Virus Code</strong>: 지문 단어 포함 + 다른 Frame.<br><br>
+      <span class="ex-pill ex-pill-exam">소거법</span> 거시명제 범위 = 지문 전체를 담기에 딱 맞는 바구니인지 확인.</p>
+    </div>
+  </div>
+</div>
+
+<div class="ex-ch">
+  <div class="ex-ch-head">
+    <div class="ex-ch-eye">🟣 순서배열 전용 · Centering / Chafe / Mitkov / Discourse Segment / Kempson</div>
+    <h3>순서배열 = 주의(Attention) 이동 흐름이 가장 자연스러운 조합</h3>
+    <p>단어 매칭이 아니다. Center의 흐름, Given→New의 연속성, 담화 세그먼트의 경계면을 추적하면 수학적으로 유일한 정답이 결정된다.</p>
+  </div>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <h4>Centering Theory — 주의 이동 3전이 규칙</h4>
+      <p>앞 단락 마지막 Center → 다음 단락 주어로 이어지는가:<br>
+      <strong>Continuing</strong>: 그대로 유지 (인지 부하 최저 = 자연스러운 조합)<br>
+      <strong>Retaining</strong>: 목적어 등으로 이동 (전환 준비)<br>
+      <strong>Shifting</strong>: 완전히 새 개체 (인지 부하 최고 = 단절 신호)<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> Center 흐름이 Continuing/Retaining인 조합 = 정답.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Mitkov 대형어 해소 + Chafe Given-New</h4>
+      <p><strong>Mitkov</strong>: they/this/these가 가리키는 대상이 앞 블록의 Central Center 자리에 있었는지 기계적 매칭. 단어 몇 개 겹친다고 연결 금지.<br><br>
+      <strong>Chafe</strong>: 앞 블록의 신정보(New) = 다음 블록의 구정보(Given)로 매끄럽게 연결되는가.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 대형어 해소 실패 = 오답 조합. 기계적 매칭 적용.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Discourse Segment Theory — 세그먼트 경계</h4>
+      <p>각 단락(A,B,C)은 고유한 <strong>시작 조건</strong>과 <strong>종료 조건</strong>을 가진 담화 세그먼트.<br><br>
+      순서 배열 = [세그먼트 A 완결] → [세그먼트 B 시작] 경계면 찾기.<br><br>
+      블록의 첫 문장 = 시작 조건 확인 (This/For example/On the other hand).<br>
+      블록의 마지막 문장 = 종료 조건 확인.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 경계가 자연스럽게 이어지는 조합 = 수학적 필연적 정답.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Kempson 명제 연쇄 + Also/For example/As a result</h4>
+      <p><strong>Also</strong>: 앞 문장과 대등한 정보 추가 → 같은 세그먼트 내부<br>
+      <strong>For example</strong>: 앞 일반론의 구체화 → 앞에 일반론 완료 필요<br>
+      <strong>As a result</strong>: [원인]→[결과] 인과 완성 → 원인 블록 이후에만 가능<br>
+      <strong>On the other hand</strong>: 동등한 대칭 대상 탐색 필수<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 접속사의 선행 조건을 역추적 → 앞 블록 위치 확정.</p>
+    </div>
+  </div>
+</div>
+
+<div class="ex-ch">
+  <div class="ex-ch-head">
+    <div class="ex-ch-eye">🟠 문장삽입 전용 · Mauranen / Kempson / Fauconnier / Chafe / Centering</div>
+    <h3>문장삽입 = 논리적 공백(Logical Gap)이 발생하는 위치</h3>
+    <p>주어진 문장의 접속사·지시어·명사 전칭(Framing)이 요구하는 선행 조건을 본문에서 역추적하면 정답 위치가 기계적으로 결정된다.</p>
+  </div>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <h4>Mauranen 캡슐화 + Chafe Given-New</h4>
+      <p><strong>캡슐화 검증</strong>: This concept/These findings가 앞 문장 명제를 올바르게 압축하는가. 압축이 틀리면 = 삽입 필요.<br><br>
+      <strong>Given-New 단절</strong>: 앞 문장 신정보(New)가 다음 문장에서 구정보(Given)로 연결 안 되면 = 삽입 문장이 그 사이에 필요.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 캡슐화 정합성 검증 = 39번 킬러 공략의 핵심.</p>
+    </div>
+    <div class="ex-card">
+      <h4>접속사별 선행 조건 완전 분류</h4>
+      <p><strong>However</strong>: 앞에 반대 방향 내용 완전히 설명 완료<br>
+      <strong>On the other hand</strong>: 앞에 대칭 첫 번째 대상 완전 설명<br>
+      <strong>Also/also found</strong>: 앞에 다른 발견/정보 이미 제시<br>
+      <strong>For example</strong>: 앞에 일반론 완전 서술<br>
+      <strong>But/Yet</strong>: 앞에 반박될 내용 명시<br>
+      <strong>Therefore</strong>: 앞에 근거 충분히 축적<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 접속사 조건 → 위치 범위 좁히기 → 전후 연결 검증.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Fauconnier — 정신 공간 전환 (연결어 없는 삽입)</h4>
+      <p>최근 트렌드: However 없이 삽입 필요한 경우 = 그 지점에서 정신 공간(실제 현실 → 가상/조건)이 조용히 전환되기 때문.<br><br>
+      Space Builder: In the past / Hypothetically / If / In theory가 나올 때마다 새 공간 = 전환 지점 = 삽입 위치.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 공간 전환 지점의 단절면 = 연결어 없는 삽입의 정답 위치.</p>
+    </div>
+    <div class="ex-card">
+      <h4>고급 삽입 패턴 3가지</h4>
+      <p><strong>① 명사 전칭(Framing)</strong>: those narratives / the contribution / these approaches = 앞 내용 명사 압축. 지시 대상이 앞에 완전히 설명된 후 삽입.<br><br>
+      <strong>② Bridge 패턴</strong>: 정상/비정상 대조. 익숙한 대상(정상) 설명 후 낯선 대상(비정상) 비교.<br><br>
+      <strong>③ On the other hand 대칭</strong>: 첫 번째 대상 완전 서술 직후 삽입.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 삽입 후 앞뒤 모두 연결되는지 반드시 검증.</p>
+    </div>
+  </div>
+  
+    <div class="ex-card">
+      <h4>Bakhtin 다성성 + Speech Act Theory</h4>
+      <p><strong>Bakhtin 다성성</strong>: 텍스트 안의 두 목소리 — ① 통념(Many people believe~) ② 필자의 진짜 주장(However~). 분리 못하면 Reverse Logic 오답에 낚임.<br><br>
+      <strong>Austin·Searle 화행론</strong>: You should~ = 의무 화행 = 주장 서술어. 수사 의문문 = 주장 화행. Consider/Think about = Engagement 마커.<br><br>
+      <span class="ex-pill ex-pill-exam">수능 핵심</span> You 뒤 동사 = 정답 핵심 서술어. 통념 문장 = 오답 소재.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Epistemic Modality + Prototype Theory</h4>
+      <p><strong>인식론적 양태 스펙트럼</strong>:<br>
+      Hedge: may/might/possibly/seems → 양보·조건 ≠ 주장<br>
+      Booster: clearly/obviously/never/must → 핵심 주장 표지<br><br>
+      <strong>Rosch 원형 이론</strong>: 개념의 Prototype에 고착 → Too Narrow 오답. 예: animal prototype=개/고양이 → 문어는 animal이지만 인식에 더 많은 자원 필요.<br><br>
+      <span class="ex-pill ex-pill-neuro">인식론</span> Booster = 정답 근거 1순위. Hedge = 통념 or 조건.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Kahneman 이중처리 + 정박 효과</h4>
+      <p><strong>System 1(빠름·직관)</strong>: 익숙한 패턴에 즉각 반응 — 오답의 친숙한 단어에 낚임.<br>
+      <strong>System 2(느림·분석)</strong>: 논리적 검증 — 정답 도출의 엔진.<br><br>
+      <strong>정박 효과(Anchoring)</strong>: 첫 입력 정보에 닻을 내리면 이후 판단 흐려짐. 앞 선지 매력적 오답에 닻 내리면 탈락.<br><br>
+      <span class="ex-pill ex-pill-neuro">선지 대면</span> 모든 선지를 동등하게 의심하는 System 2 통제력.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Leech 불투명성 + Bernstein 재맥락화</h4>
+      <p><strong>Leech 불투명성</strong>: 쉬운 개념을 어렵게 포장하는 담화 기술. "사람들은 보고 싶은 것만 본다" → "인간의 지각적 메커니즘은 선험적 인지 프레임에 의해 제약된다." → Chomsky 심층 구조로 즉각 환원.<br><br>
+      <strong>Bernstein 재맥락화</strong>: 수능 지문 = 원문에서 단 1단락 추출한 폐쇄계. 외부 맥락 상상 금지. 내부 논리(Internal Logic)만이 정답의 근거.<br><br>
+      <span class="ex-pill ex-pill-dis">담화론</span> 불투명한 학술 어휘 → 단순 명제로 환원 후 판단.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Kempson 명제 연쇄 + Winter 절 관계론</h4>
+      <p><strong>Kempson</strong>: 앞 문장이 남긴 의미적 제약 조건(Constraint)이 다음 문장 해석을 지배. 단어는 비슷해도 의미 제약 위반 = 논리 단절 = 삽입 위치.<br><br>
+      <strong>Winter 절 관계론</strong>: 문장 간 관계는 두 패턴 수렴. <em>Logical-Sequence</em>(인과·조건) / <em>Matching Relation</em>(비교·대조). Matching 지문에서 빈칸 = 반대쪽 속성 역산.<br><br>
+      <span class="ex-pill ex-pill-info">순서·삽입·빈칸</span> 의미 연쇄 위반 감지 = 단절 위치.</p>
+    </div>
+    <div class="ex-card">
+      <h4>C-I Model + Landscape + Prague FSP</h4>
+      <p><strong>Kintsch C-I Model</strong>: 읽는 순간 모든 관련 개념 활성화(구성) → 맥락에 맞는 것만 강화, 노이즈 소거(통합) → 상황 모델 완성. 통합 완결 전 선지 보면 오답 낚임.<br><br>
+      <strong>Landscape</strong>: 핵심 개념이 활성화 소멸되지 않도록 Forced Refresh. 킬러 지문 = 중간에 긴 Satellite 삽입으로 소멸 유도.<br><br>
+      <strong>Prague FSP Theme-Rheme</strong>: 앞 Rheme → 다음 Theme. 이 연쇄가 끊어지는 곳 = 삽입/순서 단절면.<br><br>
+      <span class="ex-pill ex-pill-cog">인지</span><span class="ex-pill ex-pill-info">정보구조</span></p>
+    </div>
+    <div class="ex-footer-bar">
+    <strong>삽입 3단계 검증:</strong>
+    ① 주어진 문장의 접속사/지시어가 요구하는 선행 조건을 본문에서 역추적 →
+    ② 삽입 후 앞 문장과 자연스럽게 연결되는가 (캡슐화·Given-New 확인) →
+    ③ 삽입 후 뒤 문장과도 자연스럽게 연결되는가 (앞뒤 모두 검증)
+  </div>
+</div>
+
+more important.
+          <span class="ann ann-G" data-tip="【Macro Signal = Rebuttal】 'But research reveals' = 통념 비판 시작. vital tasks during sleep = 거시명제 지역">But research reveals that a number of vital tasks carried out during sleep help to maintain good health and enable people to function at their best.</span>
+          While you sleep, your brain is hard at work forming the pathways necessary for learning and creating memories and new insights. Without adequate sleep, you can't focus, pay attention, or respond quickly to stimuli.
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">많은 사람들이 수면을 뇌가 꺼지고 몸이 쉬는 단순한 휴식 시간으로 본다. 하지만 연구에 따르면 수면 중 수행되는 다수의 필수 과업이 건강 유지와 최상의 기능을 돕는다. 수면 중 뇌는 열심히 학습·기억·통찰에 필요한 경로를 형성한다.
+          <div class="topic-kd">
+            <div class="kd-side kd-key"><span class="kd-lbl">Topic</span><div class="kd-content">sleep / 수면</div></div>
+            <div class="kd-side kd-dir"><span class="kd-lbl">Direction</span><div class="kd-content">능동적 처리 과정 = 단순 휴식 아님</div></div>
+          </div>
+          <div class="kd-answer">📌 주제: active and vital role of sleep in maintaining health and brain function</div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">주제로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>negative effects of sleep deprivation on daily performance</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>reasons why modern people tend to sleep less</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>active role of sleep in maintaining physical and mental health</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>importance of getting eight hours of sleep every night</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>how the brain forms memories during the day</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③</strong> — "vital tasks during sleep" + "hard at work forming pathways" = 능동적 역할<br>①Too Narrow: 수면 부족 효과만 ｜ ④Too Narrow: 시간 언급 없음 ｜ ⑤Mismatching: 낮 기억은 논점 아님</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  PART 4 · 문장 순서
+═══════════════════════════════════ -->
+<div id="theory4" class="part-header ph-p4">
+  <div class="eyebrow">Part 4 · Sentence Ordering</div>
+  <h2>병렬적으로 읽어라 — 내용의 선후 관계와 결속 장치</h2>
+  <p>순서 결정 원칙: ① 지시어(this/these/it)의 지시 대상이 앞에 있는가 ② 접속사(as a result/for example/however)가 앞 맥락과 논리적으로 연결되는가 ③ 상황모델(시간·인과·공간) 차원이 자연스러운가 ④ Hyponymy 결속(상위→하위 또는 일반→예시)이 맞는가</p>
+</div>
+
+<section class="page">
+  <!-- O01: Mineral Formation -->
+  <div class="sec-head" id="o01" style="margin-top:0">
+    <div class="sec-num">Order 01 · 광물 형성 과정</div>
+    <h3>마그마 냉각 → 원자 결합 → 결정 구조 → 결정 크기</h3>
+    <p>시간적 인과 연쇄. "During this process" = (B)가 (given) 직후, "Also" = 추가 정보 (A)</p>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">ORDER-01</span><span class="qbadge qb-order">순서배열</span><span class="macro-tag">🗺 시간적 C→E</span></div>
+    <div class="signal-bar"><span class="signal-tag st-order">During this process(B) → Also(A) 결속</span><span class="sig-note">this process = 냉각·결합 과정 지시 → (B) 위치 확정 → Also 추가 정보 = (A)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="given-passage" style="margin:16px 16px 0">
+          Natural processes form minerals in many ways. For example, hot melted rock material, called magma, cools when it reaches the Earth's surface. As magma cools, its atoms lose heat energy, move closer together, and begin to combine into compounds.
+        </div>
+        <div class="order-grid" style="padding:0 16px 16px">
+          <div class="oblock">
+            <span class="oblock-conn">BLOCK A</span>
+            <span class="oblock-lbl">A</span>
+            <div class="oblock-text">
+              <span class="ann ann-M" data-tip="【Metadiscourse Transition】 'Also' = 추가 정보 마커. 앞에서 결정 형성 과정 설명 완료 후 추가 사실 제시 → (B) 이후 위치">Also</span>, the size of the crystals that form depends partly on how rapidly the magma cools. When magma cools slowly, the crystals that form are generally large enough to see with the unaided eye.
+            </div>
+          </div>
+          <div class="oblock">
+            <span class="oblock-conn">BLOCK B</span>
+            <span class="oblock-lbl">B</span>
+            <div class="oblock-text">
+              <span class="ann ann-H" data-tip="【Halliday Reference】 'During this process' = 도입부의 'combine into compounds' 과정 전체 지시 → 도입부 직후 위치. Shell Noun 'process' = 냉각·결합 과정 압축">During this process</span>, atoms of the different compounds arrange themselves into orderly, repeating patterns.
+            </div>
+          </div>
+          <div class="oblock">
+            <span class="oblock-conn">BLOCK C</span>
+            <span class="oblock-lbl">C</span>
+            <div class="oblock-text">
+              <span class="ann ann-H" data-tip="【Halliday Conjunction + Reference】 'However' = 대조. 'the crystals are too small' ← (A)의 'large enough' 와 대조 → (A) 이후">However</span>, when magma cools rapidly, the crystals are too small to be seen without a magnifier.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          도입: 마그마가 냉각되면서 원자들이 결합해 화합물이 된다.<br>
+          (B): 이 과정에서 원자들이 규칙적 패턴으로 배열된다.<br>
+          (A): 또한 결정 크기는 냉각 속도에 달려 있다. 천천히 냉각 → 큰 결정.<br>
+          (C): 반면, 빠르게 냉각 → 너무 작은 결정.
+          <div class="coh-list" style="margin-top:12px">
+            <div class="coh-item"><span class="coh-lbl">Reference</span><span class="coh-body">"During this process" = 도입부 전체 지시 → (B) 바로 이후</span></div>
+            <div class="coh-item"><span class="coh-lbl">Conj.</span><span class="coh-body">Also(A) = 추가 정보 / However(C) = (A)의 반대 경우</span></div>
+            <div class="coh-item"><span class="coh-lbl">Antonymy</span><span class="coh-body">(A)large enough ↔ (C)too small = 냉각 속도의 대조</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="analysis">
+      <div class="tab-nav" id="navo01">
+        <button class="tbtn on" onclick="tab('o01','d',this)">🔍 순서 결정</button>
+        <button class="tbtn" onclick="tab('o01','m',this)">🗺 Coherence Map</button>
+      </div>
+      <div id="o01-d" class="tab-pane on">
+        <div class="order-dec">
+          <div class="od-hd">순서 결정 논리 — (B)→(A)→(C)</div>
+          <div class="od-row"><span class="od-pos">도입→(B)</span><span class="od-ans ok">✓</span><span class="od-reason">"During this process" = 도입부 'combine into compounds' 지시. this = 앞 내용 지시대명사 → 도입 직후</span></div>
+          <div class="od-row"><span class="od-pos">(B)→(A)</span><span class="od-ans ok">✓</span><span class="od-reason">"Also" = 추가 정보. 결정 형성 과정(B) 완료 후 → 결정 크기(A) 추가 정보 제공</span></div>
+          <div class="od-row"><span class="od-pos">(A)→(C)</span><span class="od-ans ok">✓</span><span class="od-reason">"However" = 대조. (A) 느린 냉각→큰 결정 ↔ (C) 빠른 냉각→작은 결정</span></div>
+          <div class="od-row"><span class="od-pos">(B)→(C)</span><span class="od-ans no">✗</span><span class="od-reason">(C)의 "However"가 받을 '큰 결정' 언급이 없음 → (A)가 (C) 앞에 있어야</span></div>
+        </div>
+      </div>
+      <div id="o01-m" class="tab-pane">
+        <div class="cmap">
+          <div class="cmap-title">응집성 관계도</div>
+          <div class="cmap-flow">
+            <div class="cn cn-lead"><span class="cnl">도입</span>마그마 냉각 → 원자 결합</div>
+            <div class="cmap-arr">→</div>
+            <div class="cn cn-c"><span class="cnl">B — 과정 상술</span>orderly pattern 형성</div>
+            <div class="cmap-arr">→</div>
+            <div class="cn cn-a"><span class="cnl">A — 추가 정보</span>냉각 속도 → 결정 크기</div>
+            <div class="cmap-arr">→</div>
+            <div class="cn cn-b"><span class="cnl">C — 대조</span>빠른 냉각 → 작은 결정</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>(A)-(B)-(C)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>(A)-(C)-(B)</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>(B)-(A)-(C)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>(B)-(C)-(A)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>(C)-(A)-(B)</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③(B)-(A)-(C)</strong><br>
+      1. (B): "During this process" = 도입부 냉각·결합 과정 지시 → 도입 직후<br>
+      2. (A): "Also" = 결정 형성 완료 후 추가 정보(크기)<br>
+      3. (C): "However" = (A)의 '큰 결정'과 대조(작은 결정)</div>
+    </div>
+  </div>
+
+  <!-- O02: Clock Invention -->
+  <div class="sec-head" id="o02">
+    <div class="sec-num">Order 02 · 시계의 발명 — 정착생활의 필요</div>
+    <h3>유목 생활(시간 불필요) → 정착 생활 → 시간 추적 필요 → 시계 발명</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">ORDER-02</span><span class="qbadge qb-order">순서배열</span><span class="macro-tag">🗺 시간적 발전</span></div>
+    <div class="signal-bar"><span class="signal-tag st-order">There was no need(B) → settled life(C) → religious/commerce(A)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="given-passage" style="margin:16px 16px 0">Up until about 6,000 years ago, most people were farmers. Many lived in different places throughout the year, hunting for food or moving their livestock to areas with enough food.</div>
+        <div class="order-grid" style="padding:0 16px 16px">
+          <div class="oblock"><span class="oblock-conn">BLOCK A</span><span class="oblock-lbl">A</span><div class="oblock-text"><span class="ann ann-M" data-tip="【Metadiscourse Evidence】 'For example' = 구체적 사례. 앞에서 시간 추적 필요성 언급 후 → 성직자가 사례로 등장 → (C) 이후">For example</span>, priests wanted to know when to carry out religious ceremonies. This was when people first invented clocks—devices that show, measure, and keep track of passing time.</div></div>
+          <div class="oblock"><span class="oblock-conn">BLOCK B</span><span class="oblock-lbl">B</span><div class="oblock-text"><span class="ann ann-H" data-tip="【Halliday Reference】 'There was no need' = 도입부(유목생활) 의 특성 직접 서술 → 도입 직후 위치">There was no need to tell the time</span> because life depended on natural cycles, such as the changing seasons or sunrise and sunset. Gradually more people started to live in settlements.</div></div>
+          <div class="oblock"><span class="oblock-conn">BLOCK C</span><span class="oblock-lbl">C</span><div class="oblock-text"><span class="ann ann-H" data-tip="【Halliday Reference】 'As these settlements grew' = (B)의 'settlements' 지시 → (B) 직후">As these settlements grew into towns and cities</span>, a need arose to organise people so that they could work, trade, and carry out religious activities together.</div></div>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          도입: 6,000년 전 유목생활<br>
+          (B): 시간 알 필요 없음 → 자연 주기 의존 → 정착지 형성 시작<br>
+          (C): 정착지→도시 성장 → 시간 조직화 필요 생김<br>
+          (A): 예시 — 성직자들이 의식 시간 알고 싶어함 → 시계 발명
+          <div class="coh-list" style="margin-top:10px">
+            <div class="coh-item"><span class="coh-lbl">Reference</span><span class="coh-body">"these settlements"(C) = (B)의 'settlements' 지시 → B→C</span></div>
+            <div class="coh-item"><span class="coh-lbl">Conj.</span><span class="coh-body">For example(A) = (C)의 'organise people' 사례 → C→A</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">순서로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>(A)-(B)-(C)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>(A)-(C)-(B)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span>(B)-(C)-(A) 도입→유목특성→정착→도시→사례</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">④</span>(B)-(C)-(A)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>(C)-(B)-(A)</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ④(B)-(C)-(A)</strong><br>
+      B: "There was no need" = 도입부 유목생활의 특성 직접 서술 + settlements 도입<br>
+      C: "these settlements" = B의 settlements 지시 → B→C<br>
+      A: "For example" = C의 'organise' 사례(성직자) → C→A</div>
+    </div>
+  </div>
+
+  <!-- O03: Division of Labor -->
+  <div class="sec-head" id="o03">
+    <div class="sec-num">Order 03 · 분업과 생산성 — Adam Smith</div>
+    <h3>일반론(분업 효과) → 핀 제조 예시 → 각 공정 상술 → 전문화 효과</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">ORDER-03</span><span class="qbadge qb-order">순서배열</span><span class="macro-tag">🗺 귀납적 나열</span></div>
+    <div class="signal-bar"><span class="signal-tag st-order">example(B) → process steps(C) → specialization effect(A)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="given-passage" style="margin:16px 16px 0">Managers are always looking for ways to increase productivity, which is the ratio of costs to output in production. Adam Smith, writing when the manufacturing industry was new, described a way that production could be made more efficient, known as the "division of labor."</div>
+        <div class="order-grid" style="padding:0 16px 16px">
+          <div class="oblock"><span class="oblock-conn">BLOCK A</span><span class="oblock-lbl">A</span><div class="oblock-text"><span class="ann ann-H" data-tip="【Halliday Conjunction + Reference】 'Because each worker specializes' = (C)의 separate processes 결과절. (C)에서 공정 나열 완료 후 → 전문화 효과 설명">Because each worker specializes in one job</span>, he or she can work much faster without changing from one task to another. Now 10 workers can produce thousands of pins in a day.</div></div>
+          <div class="oblock"><span class="oblock-conn">BLOCK B</span><span class="oblock-lbl">B</span><div class="oblock-text"><span class="ann ann-M" data-tip="【Metadiscourse Evidence】 'He [Adam Smith] used the example of' = 도입부 분업 개념 설명 위한 구체 사례 도입 → 도입 직후">He used the example of</span> making a simple pin to show how this could work. To make a pin, he realized, could be divided into 18 separate operations, such as straightening the wire, sharpening it to a point, and so on.</div></div>
+          <div class="oblock"><span class="oblock-conn">BLOCK C</span><span class="oblock-lbl">C</span><div class="oblock-text"><span class="ann ann-H" data-tip="【Halliday Hyponymy + Reference】 'these 18 separate processes' = (B)의 '18 separate operations' 지시 → (B) 직후">When these 18 separate processes</span> were each performed by a different person, production went up dramatically from 20 to 4,800 pins per person per day.</div></div>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          도입: 분업으로 생산성 향상<br>
+          (B): 핀 제조 예시 도입 — 18개 공정으로 분리<br>
+          (C): "these 18 separate processes" = (B) 지시 → 공정별 전담 → 생산성 급증<br>
+          (A): Because 전문화 → 더 빠른 작업 = 전문화 효과 요약
+          <div class="coh-list" style="margin-top:10px">
+            <div class="coh-item"><span class="coh-lbl">Reference</span><span class="coh-body">"these 18 separate processes"(C) = (B)의 '18 separate operations' 지시</span></div>
+            <div class="coh-item"><span class="coh-lbl">Conj.</span><span class="coh-body">Because(A) = (C)의 공정 분리 결과의 원인 설명</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">순서로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>(A)-(C)-(B)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>(B)-(A)-(C)</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>(B)-(C)-(A)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>(C)-(A)-(B)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>(C)-(B)-(A)</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③(B)-(C)-(A)</strong><br>
+      B→C: "these 18 processes"(C) = (B)의 '18 operations' Hyponymy 지시<br>
+      C→A: (C)의 공정 분리 → (A)의 전문화 효과 설명(Because)</div>
+    </div>
+  </div>
+
+  <!-- O04 & O05 compact -->
+  <div class="sec-head" id="o04">
+    <div class="sec-num">Order 04 · 결정의 형성 방식 — 원자→결정 습성</div>
+    <h3>"one bite at a time" 유추 → 원자 단위 → 결정 습성 → 형성 조건</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">ORDER-04</span><span class="qbadge qb-order">순서배열</span><span class="macro-tag">🗺 부분→전체 귀납</span></div>
+    <div class="signal-bar"><span class="signal-tag st-order">atom=building block(B) → crystal habits(A) → formation conditions(C)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="given-passage" style="margin:16px 16px 0">Maybe you've heard this joke: "How do you eat an elephant?" The answer is "one bite at a time."</div>
+        <div class="order-grid" style="padding:0 16px 16px">
+          <div class="oblock"><span class="oblock-lbl">A</span><div class="oblock-text">Common crystal habits include squares, triangles, and six-sided hexagons. Usually crystals form when liquids cool, such as when you create ice cubes. Many times, crystals form in ways that do not allow for perfect shapes.</div></div>
+          <div class="oblock"><span class="oblock-lbl">B</span><div class="oblock-text"><span class="ann ann-H" data-tip="【Halliday Analogy Link】 'So, how do you build the Earth?' = 도입부 유추(one bite at a time → one atom at a time) 직접 연결 → 도입 직후">So, how do you "build" the Earth? That's simple, too: one atom at a time.</span> Atoms are the basic building blocks of crystals, and crystals are the basic building blocks of rocks.</div></div>
+          <div class="oblock"><span class="oblock-lbl">C</span><div class="oblock-text">If conditions are too cold, too hot, or there isn't enough source material, they can form strange, twisted shapes. The conditions need to be just right with a steady temperature and the right amount of source material.</div></div>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          도입: 코끼리를 어떻게 먹나 → 한 번에 한 입씩<br>
+          (B): "So, how do you build the Earth? one atom at a time" = 도입 유추 직접 연결. 원자=결정의 구성 요소<br>
+          (A): 결정 습성(모양) + 일반 형성 방식<br>
+          (C): 부적절한 조건 → 뒤틀린 결정
+          <div class="coh-list" style="margin-top:8px">
+            <div class="coh-item"><span class="coh-lbl">Analogy</span><span class="coh-body">"one bite"(도입) → "one atom"(B) = 직접 유추 연결 → B가 도입 직후</span></div>
+            <div class="coh-item"><span class="coh-lbl">Conj.</span><span class="coh-body">Usually(A) → If conditions wrong(C) = 일반 → 예외 순서</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">순서로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>(A)-(B)-(C)</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">②</span>(B)-(A)-(C)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span>(B)-(C)-(A)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>(C)-(A)-(B)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>(C)-(B)-(A)</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ②(B)-(A)-(C)</strong><br>
+      B: "one atom at a time" = 도입 유추 직접 연결 → 도입 직후<br>
+      A: 결정 습성 일반 설명(Usually)<br>
+      C: 조건 불충분 시 뒤틀린 결정 = A의 예외 상황</div>
+    </div>
+  </div>
+
+  <div class="sec-head" id="o05">
+    <div class="sec-num">Order 05 · 기타 소리의 원리 — 진동→공명→파동→청각</div>
+    <h3>줄 진동 → 보이지 않음(B) → 소리 거의 없음(B) → 나무판 공명(A) → 파동→고막(A)</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">ORDER-05</span><span class="qbadge qb-order">순서배열</span><span class="macro-tag">🗺 물리적 인과</span></div>
+    <div class="signal-bar"><span class="signal-tag st-order">blurred outline(B) → hollow box amplifies(A) → waves reach eardrum(A) → your ear(C)</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="given-passage" style="margin:16px 16px 0">When you pluck a guitar string it moves back and forth hundreds of times every second.</div>
+        <div class="order-grid" style="padding:0 16px 16px">
+          <div class="oblock"><span class="oblock-lbl">A</span><div class="oblock-text">The vibration of the wood creates more powerful waves in the air pressure, which travel away from the guitar. When the waves reach your eardrums they flex in and out the same number of times a second as the original string.</div></div>
+          <div class="oblock"><span class="oblock-lbl">B</span><div class="oblock-text"><span class="ann ann-H" data-tip="【Halliday Reference】 'this movement' = 도입부 'moves back and forth' 지시 → 도입 직후">Naturally, this movement</span> is so fast that you cannot see it—you just see the blurred outline of the moving string. Strings vibrating in this way on their own make hardly any noise because strings are very thin and don't push much air about.</div></div>
+          <div class="oblock"><span class="oblock-lbl">C</span><div class="oblock-text">The guitar is able to amplify the vibrations because of the hollow box that makes up most of its body. The vibrations of the strings are passed on to this wooden box, which is made to vibrate as well.</div></div>
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          도입: 기타 줄이 초당 수백 번 진동<br>
+          (B): "this movement" = 도입 지시 → 빠르게 진동(보이지 않음) → 소리 거의 없음<br>
+          (C): 기타 속이 빈 박스로 진동 증폭<br>
+          (A): 나무 진동 → 강한 공기압 파동 → 고막
+          <div class="coh-list" style="margin-top:8px">
+            <div class="coh-item"><span class="coh-lbl">Reference</span><span class="coh-body">"this movement"(B) = 도입 'moves back and forth' 지시 → 도입 직후</span></div>
+            <div class="coh-item"><span class="coh-lbl">Causal</span><span class="coh-body">hardly any noise(B) → hollow box amplifies(C) → waves→eardrum(A) = 인과 연쇄</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">순서로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>(A)-(B)-(C)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>(A)-(C)-(B)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span>(B)-(A)-(C)</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">④</span>(B)-(C)-(A)</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>(C)-(B)-(A)</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ④(B)-(C)-(A)</strong><br>
+      B: "this movement" = 도입 지시 → 직후 위치 확정<br>
+      B→C: "hardly any noise"(B) → 그 이유 = hollow box가 없으면 소리 없음(C)<br>
+      C→A: 나무 진동(C) → 공기압 파동 → 고막(A)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  PART 5 · 문장 삽입
+═══════════════════════════════════ -->
+<div id="theory5" class="part-header ph-p5">
+  <div class="eyebrow">Part 5 · Sentence Insertion</div>
+  <h2>주어진 문장의 힌트를 최대한 활용하라 — 모순이 발생하는 곳을 찾아라</h2>
+  <p>삽입 결정 3단계: ① 접속사(However/Also/For example/On the other hand) → 앞 맥락 조건 파악 ② 지시어(this/these/it/such) → 지시 대상이 앞에 있는가 ③ 어휘 결속(Synonymy/Hyponymy/Antonymy) → 삽입 후 자연스러운 흐름인가. 삽입 후 앞뒤가 모두 연결되어야 한다.</p>
+</div>
+
+<section class="page">
+  <!-- I01: Carbohydrates -->
+  <div class="sec-head" id="i01" style="margin-top:0">
+    <div class="sec-num">Insert 01 · 탄수화물 — 좋은 vs 나쁜</div>
+    <h3>"on the other hand" = 대조 마커 → 앞에 반대 대상 완전 설명 필요</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">INSERT-01</span><span class="qbadge qb-ins">문장삽입</span><span class="macro-tag">🗺 대조 (좋음↔나쁨)</span></div>
+    <div style="padding:16px 20px 0">
+      <div class="given-sent">
+        <span class="ann ann-H" data-tip="【Halliday Conjunction】 'on the other hand' = 대조 마커. 앞에 복합 탄수화물(좋은 것) 완전 설명 완료 후 삽입 가능">Bad carbohydrates, on the other hand, are simple sugars.</span>
+      </div>
+      <div class="en-text" style="padding-bottom:16px">
+        All carbohydrates are basically sugars.
+        <span class="ins-mark" onclick="pickMark(this,'①')">①</span>
+        Complex carbohydrates are the good carbohydrates for your body.
+        <span class="ins-mark" onclick="pickMark(this,'②')">②</span>
+        These complex sugar compounds are very difficult to break down and can trap other nutrients like vitamins and minerals in their chains.
+        <span class="ins-mark" onclick="pickMark(this,'③')">③</span>
+        <span class="ann ann-K" data-tip="【Kintsch · 인과 명제】 As they slowly break down → nutrients released → fuel 제공. 복합 탄수화물의 장점 상술 완료 → 이 다음이 삽입 최적">As they slowly break down, the other nutrients are also released into your body, and can provide you with fuel for a number of hours.</span>
+        <span class="ins-mark" onclick="pickMark(this,'④')">④</span>
+        Because their structure is not complex, they are easy to break down and hold few nutrients for your body other than the sugars from which they are made.
+        <span class="ins-mark" onclick="pickMark(this,'⑤')">⑤</span>
+        Your body breaks down these carbohydrates rather quickly and what it cannot use is converted to fat and stored in the body.
+      </div>
+      <div class="ins-hints">
+        <div class="ins-hd">삽입 힌트 분석</div>
+        <div class="ins-row"><span class="ins-hint-type">접속사</span><span class="ins-pos no">①②✗</span><span>"on the other hand" = 대조 → 앞에 '좋은 탄수화물' 완전 설명 필요 → ①②는 아직 설명 중</span></div>
+        <div class="ins-row"><span class="ins-hint-type">내용 선후</span><span class="ins-pos ok">③✓</span><span>③위치: 복합 탄수화물의 장점(느린 분해→영양소 방출→에너지) 완전 설명 후 → 나쁜 탄수화물 대조 가능</span></div>
+        <div class="ins-row"><span class="ins-hint-type">연결성</span><span class="ins-pos no">④⑤✗</span><span>④⑤: 이미 단순 탄수화물 설명 시작 → 삽입 문장이 중복·역전</span></div>
+        <div class="ins-row"><span class="ins-hint-type">Antonymy</span><span class="ins-pos ok">③후→④확인</span><span>삽입 후 ④ "their structure is not complex" = 삽입 문장(simple sugars)를 직접 설명 → 완벽한 연결</span></div>
+      </div>
+    </div>
+    <div class="qbox" style="margin:0 20px 20px">
+      <span class="qbox-type">주어진 문장이 들어가기에 가장 적절한 곳은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span></li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span></li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③</strong><br>
+      "on the other hand" = 대조 → 복합 탄수화물 장점 완전 설명 후 필요<br>
+      ③: 복합 탄수화물 에너지 제공 설명 완료 → 삽입(나쁜 탄수화물) → ④의 "not complex" 설명 = 자연스러운 연결</div>
+    </div>
+  </div>
+
+  <!-- I02: Halo Effect -->
+  <div class="sec-head" id="i02">
+    <div class="sec-num">Insert 02 · Halo Effect — 기대 → 인상 → 행동</div>
+    <h3>"also found" = 추가 발견 → 앞에 이미 다른 발견 완료 필요</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">INSERT-02</span><span class="qbadge qb-ins">문장삽입</span><span class="macro-tag">🗺 인과 (기대→인상→행동)</span></div>
+    <div style="padding:16px 20px 0">
+      <div class="given-sent">
+        <span class="ann ann-M" data-tip="【Metadiscourse Transition】 'also found' = 추가 발견 마커. 다른 발견(인상 차이) 이후에 추가. 'warm' = ②에서 생성된 개념 → ②이후 위치">It was also found that those students who expected the lecturer to be warm tended to interact with him more.</span>
+      </div>
+      <div class="en-text" style="padding-bottom:16px">
+        People commonly make the mistaken assumption that because a person has one type of characteristic, then they automatically have other characteristics which go with it.
+        <span class="ins-mark" onclick="pickMark(this,'①')">①</span>
+        In one study, university students were given descriptions of a guest lecturer before he spoke to the group.
+        <span class="ins-mark" onclick="pickMark(this,'②')">②</span>
+        <span class="ann ann-H" data-tip="【Halliday Reference 생성점】 'warm/cold' = 주어진 문장의 'warm' 지시 대상 생성. ②이후부터 주어진 문장의 warm 지시 가능">Half the students received a description containing the word 'warm', the other half were told the speaker was 'cold'.</span>
+        <span class="ins-mark" onclick="pickMark(this,'③')">③</span>
+        The guest lecturer then led a discussion, after which the students were asked to give their impressions of him.
+        <span class="ins-mark" onclick="pickMark(this,'④')">④</span>
+        <span class="ann ann-M" data-tip="【Metadiscourse Frame】 'As expected' = 주어진 문장(interact more)이 ④에 있을 때 'As expected'의 근거가 됨 → ④ 확정">As expected</span>, there were large differences between the impressions formed by the students, depending upon their original information of the lecturer.
+        <span class="ins-mark" onclick="pickMark(this,'⑤')">⑤</span>
+        This shows that different expectations not only affect the impressions we form but also our behaviour and the relationship which is formed.
+      </div>
+      <div class="ins-hints">
+        <div class="ins-hd">삽입 힌트 분석</div>
+        <div class="ins-row"><span class="ins-hint-type">Reference</span><span class="ins-pos no">①✗</span><span>'warm' = ②에서 생성 → ①은 아직 warm 개념 없음 → 불가</span></div>
+        <div class="ins-row"><span class="ins-hint-type">also found</span><span class="ins-pos no">②③✗</span><span>②③: 실험 진행 중 단계 → '또 다른 발견'이 올 시점 아님</span></div>
+        <div class="ins-row"><span class="ins-hint-type">논리 흐름</span><span class="ins-pos ok">④✓</span><span>인상 평가 완료 후 → '또한 warm 기대 학생들이 더 많이 상호작용' 추가 발견 → As expected(⑤전)의 근거로 작동</span></div>
+        <div class="ins-row"><span class="ins-hint-type">behaviour</span><span class="ins-pos ok">④→⑤확인</span><span>주어진 문장(interact=행동) → ⑤의 'behaviour' 결론 연결 = 완벽한 결속</span></div>
+      </div>
+    </div>
+    <div class="qbox" style="margin:0 20px 20px">
+      <span class="qbox-type">주어진 문장이 들어가기에 가장 적절한 곳은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span></li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">④</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span></li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ④</strong><br>
+      1. 'warm' = ②에서 생성 → ③④⑤로 좁힘<br>
+      2. 'also found' = 인상 평가 결과(③~④) 이후 추가 발견 → ④<br>
+      3. 삽입 후 ⑤의 'behaviour' = 주어진 문장의 'interact' paraphrase → 완벽한 연결</div>
+    </div>
+  </div>
+
+  <!-- I03: Rate of Change -->
+  <div class="sec-head" id="i03">
+    <div class="sec-num">Insert 03 · 변화의 속도 — 거울 속 얼굴</div>
+    <h3>변화는 느리게 일어나 알아채기 어렵다 — 장기 관찰로만 확인 가능</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">INSERT-03</span><span class="qbadge qb-ins">문장삽입</span></div>
+    <div style="padding:16px 20px 0">
+      <div class="given-sent">Yet we know that the face that stares back at us from the glass is not the same, cannot be the same, as it was 10 minutes ago.</div>
+      <div class="en-text" style="padding-bottom:16px">
+        Sometimes the pace of change is far slower.
+        <span class="ins-mark" onclick="pickMark(this,'①')">①</span>
+        The face you saw reflected in your mirror this morning probably appeared no different from the face you saw the day before—or a week or a month ago.
+        <span class="ins-mark" onclick="pickMark(this,'②')">②</span>
+        The proof is in your photo album: Look at a photograph taken of yourself 5 or 10 years ago and you see clear differences between the face in the snapshot and the face in your mirror.
+        <span class="ins-mark" onclick="pickMark(this,'③')">③</span>
+        If you lived in a world without mirrors for a year and then saw your reflection, you might be surprised by the change.
+        <span class="ins-mark" onclick="pickMark(this,'④')">④</span>
+        After an interval of 10 years without seeing yourself, you might be shocked.
+        <span class="ins-mark" onclick="pickMark(this,'⑤')">⑤</span>
+      </div>
+      <div class="ins-hints">
+        <div class="ins-hd">삽입 힌트 분석</div>
+        <div class="ins-row"><span class="ins-hint-type">Yet</span><span class="ins-pos no">①✗</span><span>'Yet' = 역접 → 앞에 "변화 없어 보인다"는 내용 필요. ①앞에는 도입부(변화 느림)만 있음</span></div>
+        <div class="ins-row"><span class="ins-hint-type">논리 흐름</span><span class="ins-pos ok">②✓</span><span>②: "매일 거울 보면 차이 없어 보인다" 완료 후 → Yet(역접) "10분 전과 다르다" = 자연스러운 역전</span></div>
+        <div class="ins-row"><span class="ins-hint-type">연결성</span><span class="ins-pos ok">②→③확인</span><span>삽입 후 ③의 "The proof" = 주어진 문장(10분 전과 다름)의 근거 제시 = 자연스러운 흐름</span></div>
+      </div>
+    </div>
+    <div class="qbox" style="margin:0 20px 20px">
+      <span class="qbox-type">주어진 문장이 들어가기에 가장 적절한 곳은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span></li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">②</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span></li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ②</strong><br>
+      'Yet' = 역접 → ②앞 "매일 차이 없어 보임" 완료 후 → 역접(10분 전과 다름)<br>
+      삽입 후 ③ "The proof" = 주어진 문장의 근거 역할</div>
+    </div>
+  </div>
+
+  <!-- I04: Curiosity Decline -->
+  <div class="sec-head" id="i04">
+    <div class="sec-num">Insert 04 · 호기심의 감소 — 뇌 발달과의 연결</div>
+    <h3>"The decline in curiosity can be traced in the development of the brain" — 추가 설명 연결</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">INSERT-04</span><span class="qbadge qb-ins">문장삽입</span></div>
+    <div style="padding:16px 20px 0">
+      <div class="given-sent">The wiring of the brain is not fixed, but changes throughout childhood, becoming more ordered and effective as childhood progresses.</div>
+      <div class="en-text" style="padding-bottom:16px">
+        As children absorb more evidence from the world around them, certain possibilities become much more likely and more useful and harden into knowledge or beliefs. According to educational psychologist Susan Engel, curiosity begins to decrease as young as four years old. By the time we are adults, we have fewer questions and more default settings.
+        <span class="ins-mark" onclick="pickMark(this,'①')">①</span>
+        The decline in curiosity can be traced in the development of the brain through childhood.
+        <span class="ins-mark" onclick="pickMark(this,'②')">②</span>
+        At birth, a baby's brain has many more neural connections than an adult brain.
+        <span class="ins-mark" onclick="pickMark(this,'③')">③</span>
+        As learning occurs, some connections are strengthened while others are eliminated.
+        <span class="ins-mark" onclick="pickMark(this,'④')">④</span>
+        This makes the brain more efficient.
+        <span class="ins-mark" onclick="pickMark(this,'⑤')">⑤</span>
+        But this efficiency comes at a price—defaulting into automatic thinking rather than the more curious state of the child.
+      </div>
+      <div class="ins-hints">
+        <div class="ins-hd">삽입 힌트 분석</div>
+        <div class="ins-row"><span class="ins-hint-type">내용 연결</span><span class="ins-pos no">①③④⑤✗</span><span>주어진 문장 = '배선이 고정되지 않고 변함' → 뇌 발달 단계 설명 예고</span></div>
+        <div class="ins-row"><span class="ins-hint-type">논리 흐름</span><span class="ins-pos ok">②✓</span><span>②: "At birth, many more connections" → 주어진 문장(배선 변화) → "As learning, connections strengthened/eliminated" = 완벽한 연결</span></div>
+        <div class="ins-row"><span class="ins-hint-type">Conjunction</span><span class="ins-pos ok">②확인</span><span>주어진 문장이 ②에 삽입 후: 출생시 많은 연결 → 변화 → 일부 강화·일부 제거 = 자연스러운 발달 과정</span></div>
+      </div>
+    </div>
+    <div class="qbox" style="margin:0 20px 20px">
+      <span class="qbox-type">주어진 문장이 들어가기에 가장 적절한 곳은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span></li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">②</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span></li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ②</strong><br>
+      "not fixed, but changes" = 뇌 배선 변화 예고<br>
+      ②: 출생시 많은 연결(도입점) → 주어진 문장(변화 진술) → ③ 연결 강화/제거 = 연속적 발달 과정</div>
+    </div>
+  </div>
+
+  <!-- I05: Friction -->
+  <div class="sec-head" id="i05">
+    <div class="sec-num">Insert 05 · 마찰력 — 손 비비기 예시</div>
+    <h3>"For example, if you rub your hands together quickly, they will get warmer" — 마찰=열 생성의 예시</h3>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">INSERT-05</span><span class="qbadge qb-ins">문장삽입</span></div>
+    <div style="padding:16px 20px 0">
+      <div class="given-sent">
+        <span class="ann ann-M" data-tip="【Metadiscourse Evidence】 'For example' = 예시 마커. 앞에 일반론(마찰=열 생성) 언급 완료 후 삽입 → ③ 후 '열 생성' 언급 직후가 최적">For example, if you rub your hands together quickly, they will get warmer.</span>
+      </div>
+      <div class="en-text" style="padding-bottom:16px">
+        Friction is a force between two surfaces that are sliding, or trying to slide, across each other. For example, when you try to push a book along the floor, friction makes this difficult. Friction always works in the direction opposite to the direction in which the object is moving, or trying to move. So, friction always slows a moving object down.
+        <span class="ins-mark" onclick="pickMark(this,'①')">①</span>
+        The amount of friction depends on the surface materials.
+        <span class="ins-mark" onclick="pickMark(this,'②')">②</span>
+        The rougher the surface is, the more friction is produced.
+        <span class="ins-mark" onclick="pickMark(this,'③')">③</span>
+        <span class="ann ann-K" data-tip="【Kintsch · 열 생성 명제】 'Friction also produces heat' = 주어진 문장(손 비비기→따뜻함)의 일반론 = 삽입 전에 이 문장이 와야 'For example'로 연결 가능">Friction also produces heat.</span>
+        <span class="ins-mark" onclick="pickMark(this,'④')">④</span>
+        Friction can be a useful force because it prevents surfaces from sliding past each other.
+        <span class="ins-mark" onclick="pickMark(this,'⑤')">⑤</span>
+      </div>
+      <div class="ins-hints">
+        <div class="ins-hd">삽입 힌트 분석</div>
+        <div class="ins-row"><span class="ins-hint-type">For example</span><span class="ins-pos no">①②③✗</span><span>'For example' = 앞에 일반론 필요. ①②③앞에는 '열 생성' 언급 없음</span></div>
+        <div class="ins-row"><span class="ins-hint-type">일반론 확인</span><span class="ins-pos ok">④✓</span><span>③뒤: "Friction also produces heat" = 열 생성 일반론 완료 → For example(손 비비기) 예시 삽입 = 자연스러운 연결</span></div>
+        <div class="ins-row"><span class="ins-hint-type">연결성</span><span class="ins-pos ok">④→⑤확인</span><span>삽입 후 ⑤ "can be useful" = 다음 단락으로 자연스러운 전환</span></div>
+      </div>
+    </div>
+    <div class="qbox" style="margin:0 20px 20px">
+      <span class="qbox-type">주어진 문장이 들어가기에 가장 적절한 곳은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span></li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">④</span></li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span></li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ④</strong><br>
+      "For example" = 앞에 일반론 필요<br>
+      ③뒤: "Friction also produces heat"(③) = 일반론 → 주어진 문장(손 비비기=열) 예시 → ④위치 확정</div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="checklist">
+    <div class="cl-eye">Final Checklist · Part 3·4·5 통합 검증</div>
+    <div class="cl-title">주제·순서·삽입 각 유형의 핵심 검증 원칙</div>
+    <div class="cl-grid">
+      <div class="cl-card"><div class="cl-step">주제문</div><div class="cl-name">Topic + Direction</div><div class="cl-desc">Key Word가 무엇인가? 필자가 그것에 대해 어떤 방향성을 제시하는가? Too Broad·Narrow·Irrelevant·Contradictory 소거</div></div>
+      <div class="cl-card"><div class="cl-step">순서배열</div><div class="cl-name">지시어 추적</div><div class="cl-desc">this/these = 앞 명사 지시. 지시 대상이 앞에 없으면 탈락. 접속사(Also/However/For example)가 앞 맥락과 논리적으로 연결되는가?</div></div>
+      <div class="cl-card"><div class="cl-step">순서배열</div><div class="cl-name">상황모델 추적</div><div class="cl-desc">시간(Temporal)·인과(Causal)·공간(Spatial) 차원이 자연스러운 흐름인가? Hyponymy(상위→하위) 결속이 맞는가?</div></div>
+      <div class="cl-card"><div class="cl-step">문장삽입</div><div class="cl-name">접속사 조건</div><div class="cl-desc">주어진 문장의 접속사(However/Also/For example/On the other hand)가 요구하는 앞 맥락 조건이 충족되는가?</div></div>
+      <div class="cl-card"><div class="cl-step">문장삽입</div><div class="cl-name">전후 연결 확인</div><div class="cl-desc">삽입 후 앞 문장→주어진 문장→뒤 문장이 모두 자연스럽게 연결되는가? 앞만 맞고 뒤가 어색하면 탈락.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>수능 논리력 완전판 — Part 3·4·5 주제문·순서배열·문장삽입</strong>
+  Kintsch (1998) · van Dijk (1977) · Fillmore (1982) · Hyland (2005) · Halliday &amp; Hasan (1976) · Zwaan &amp; Radvansky (1998)<br>
+  Dave T. 원저 기반 HTML 통합판 · 고1 모의고사 지문 분석<br><br>
+  <a href="논리력_Part2_빈칸_완전판.html">← Part 2: 빈칸</a> &nbsp;·&nbsp; <a href="javascript:void(0)" onclick="var el=document.getElementById('top');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">↑ 처음으로</a>
+</footer>
+
+<script>
+
+// Tab switching
+function tab(prefix, name, btn) {
+  try {
+    document.querySelectorAll('[id^="' + prefix + '-"]').forEach(function(p){ p.classList.remove('on'); });
+    var target = document.getElementById(prefix + '-' + name);
+    if (target) target.classList.add('on');
+    var navEl = document.getElementById('nav' + prefix);
+    if (navEl) navEl.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+    if (btn) btn.classList.add('on');
+  } catch(e) {}
+}
+
+// Option select
+function sel(el, type) {
+  try {
+    el.parentElement.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct','wrong'); });
+    el.classList.add(type);
+  } catch(e) {}
+}
+
+// Toggle answer
+function tog(btn) {
+  try {
+    var r = btn.nextElementSibling;
+    if (!r) return;
+    r.classList.toggle('show');
+    btn.textContent = r.classList.contains('show') ? '▲ 해설 닫기' : '▼ 정답·해설 보기';
+  } catch(e) {}
+}
+
+// pickMark (insert problems)
+function pickMark(el) {
+  try {
+    document.querySelectorAll('.ins-mark').forEach(function(m){ m.classList.remove('chosen'); });
+    el.classList.add('chosen');
+  } catch(e) {}
+}
+
+// Nav scroll highlight
+function updateNav() {
+  try {
+    var cur = '';
+    document.querySelectorAll('[id]').forEach(function(s) {
+      if (window.scrollY >= s.offsetTop - 90) cur = s.id;
+    });
+    document.querySelectorAll('.nav a').forEach(function(a) {
+      a.classList.remove('active');
+      var oc = a.getAttribute('onclick') || '';
+      if (cur && oc.indexOf("'" + cur + "'") > -1) a.classList.add('active');
+    });
+  } catch(e) {}
+}
+window.addEventListener('scroll', updateNav, {passive:true});
+</script>
+
+<!-- ══ 주제문 T06-T19 추가 ══ -->
+<section class="page" id="topics-rest">
+<div class="sec-head" style="margin-top:0">
+  <div class="sec-num">Topic 06–19 · 주제문 나머지 14개</div>
+  <h2>수 개념 · 소속 본능 · 지구 자전 · 거짓말 · 호기심 · 채식 · 뇌 훈련 · 촉감 · 자비 · 놀이 · 재생에너지 · 모래 · 나이테 · 사회적 거짓말</h2>
+</div>
+<script>
+const topics6to19 = [
+  {id:'t06',num:'06',key:'counting/comparing/calculating → notion of quantity',dir:'아동의 수학적 개념 발달 과정',
+   title:'수 개념 발달 (P62)',
+   en:`Every day, children explore and construct relationships among objects. Frequently, these relationships focus on how much or how many of something exists. Thus, children count, compare, and calculate. In all of these instances, children are developing a notion of quantity. Children investigate mathematical ideas by seeing how many blocks fit in a row, how many steps it takes to cross the room, and even by comparing who has more crackers. All of these are mathematical investigations, and this mathematical thinking is important for their development.`,
+   kr:`아이들은 매일 사물 간의 관계를 탐구한다. 이 관계들은 주로 수량에 초점을 둔다. 아이들은 세고, 비교하고, 계산한다. 이 모든 경우에 아이들은 수량 개념을 발달시키고 있다. 블록 줄 세기, 방 가로지르기, 크래커 비교 — 모두 수학적 탐구이며 발달에 중요하다.`,
+   ans:1, opts:['일상 속 활동을 통해 아이들은 자연스럽게 수학적 개념을 발달시킨다.','수학 교육은 학교에서만 이루어져야 한다.','아이들의 사회성 발달에는 놀이가 가장 중요하다.','수학적 사고는 후천적 훈련보다 타고난 능력에 달려 있다.','아이들은 교사의 직접적인 지도 없이는 수학을 이해하기 어렵다.']},
+  {id:'t07',num:'07',key:'belonging need → survival + reproduction advantage',dir:'소속 욕구의 진화적 근거',
+   title:'소속 본능 (P63)',
+   en:`For creatures like us, evolution smiled upon those with a strong need to belong. Survival and reproduction are the criteria of success by natural selection, and forming relationships with other people can be useful for both. Groups can share resources, care for sick members, scare off predators, fight together against enemies, divide tasks to improve efficiency, and contribute to survival in many other ways. In particular, if an individual and a group want the same resource, the group will generally prevail. Belongingness will also promote reproduction through mating and caretaking of children.`,
+   kr:`우리 같은 생명체에게 진화는 강한 소속 욕구를 가진 개체를 선택했다. 생존과 번식이 자연선택의 기준이고, 관계 형성은 둘 다에 유용하다. 집단은 자원 공유, 아픈 구성원 돌봄, 포식자 퇴치, 업무 분담 등으로 생존에 기여한다. 개인 대 집단이 같은 자원을 원하면 집단이 일반적으로 이긴다.`,
+   ans:2, opts:['경쟁이 협력보다 더 효과적인 생존 전략이다.','인간의 소속 욕구는 진화적으로 생존과 번식에 유리했다.','현대 사회에서 집단보다 개인의 역할이 더 중요하다.','자연 선택은 신체적으로 강한 개체를 선호한다.','사회적 관계는 정서적 건강에만 영향을 미친다.']},
+  {id:'t08',num:'08',key:'melting ice → equator water → rotation slows → day lengthens',dir:'해수면 상승이 하루의 길이를 바꾼다',
+   title:'지구 자전 속도 변화 (P64)',
+   en:`The most remarkable consequence of melting ice and rising seas is that together they are a kind of time machine, altering the duration of our day. As glaciers melt and seas rise, gravity forces more water toward the equator. This changes the shape of the Earth slightly, making it fatter around the middle, which slows the rotation of the planet similarly to the way a ballet dancer slows her spin by spreading out her arms. The slowdown isn't much, just a few thousandths of a second per year, but the cumulative effect is real: our days are getting longer.`,
+   kr:`녹는 빙하와 상승하는 바다의 가장 놀라운 결과는 함께 우리 하루의 길이를 바꾼다는 것이다. 빙하가 녹으면서 바다가 상승하고 중력이 더 많은 물을 적도 쪽으로 밀어낸다. 이것이 지구 형태를 약간 바꿔 중간이 더 두꺼워지고, 발레 무용수가 팔을 펼쳐 회전을 늦추듯 지구 자전이 느려진다. 연간 수천 분의 일 초에 불과하지만 누적 효과는 실재한다.`,
+   ans:3, opts:['기후 변화는 해수면 상승으로 인한 홍수 피해를 증가시킨다.','빙하 녹는 속도가 가속화되면 지구의 기온이 급격히 상승한다.','빙하 해빙과 해수면 상승이 지구 자전 속도를 변화시킨다.','지구 온난화를 막기 위해 탄소 배출량을 줄여야 한다.','해수면 상승은 연안 지역의 생태계에 심각한 위협이 된다.']},
+  {id:'t09',num:'09',key:'lying → brain needs more time → slower responses → detectable',dir:'거짓말은 반응 속도를 늦춘다',
+   title:'거짓말 탐지 신호 (P65)',
+   en:`When two people are involved in an honest and open conversation, there is a back and forth flow of information. It is a smooth exchange. Since each one is drawing on their past personal experiences, the pace of the exchange is as fast as memory. When one person lies, their responses will come more slowly because the brain needs more time to process the details of a new invention than to recall stored facts. As they say, "Timing is everything." You will notice a liar by the time lag between your question and their response.`,
+   kr:`두 사람이 솔직하게 대화할 때 정보는 매끄럽게 흐른다. 과거 경험을 끌어오므로 교환 속도가 기억만큼 빠르다. 한 사람이 거짓말을 하면 뇌가 새로운 이야기를 처리하는 데 더 많은 시간이 필요해 응답이 더 느려진다. "타이밍이 전부다." 질문과 응답 사이의 시간 지연으로 거짓말을 알아챌 수 있다.`,
+   ans:4, opts:['정직한 대화는 상호 신뢰를 강화하는 데 필수적이다.','기억력이 좋은 사람일수록 더 효과적으로 거짓말을 한다.','거짓말을 하면 목소리가 높아지고 눈을 피하게 된다.','거짓말할 때 발생하는 반응 지연이 거짓말 탐지의 단서가 된다.','사람들은 나쁜 소식을 전할 때 거짓말을 더 많이 사용한다.']},
+  {id:'t10',num:'10',key:'curiosity → challenge not threat → less defensive → less aggression',dir:'호기심이 스트레스 반응을 긍정적으로 변환',
+   title:'호기심의 효과 (P66)',
+   en:`Curiosity makes us much more likely to view a tough problem as an interesting challenge to take on. A stressful meeting with our boss becomes an opportunity to learn. A nervous first date becomes an exciting night out with a new person. A colander becomes a hat. In general, curiosity motivates us to view stressful situations as challenges rather than threats, to talk about difficulties more openly, and to try new approaches to solving problems. In fact, curiosity is associated with a less defensive reaction to stress and, as a result, less aggression when we inevitably come up against difficult situations.`,
+   kr:`호기심은 우리가 어려운 문제를 흥미로운 도전으로 볼 가능성을 높인다. 스트레스 받는 상사와의 회의가 배움의 기회가 된다. 첫 데이트가 흥미진진한 외출이 된다. 체가 모자가 된다. 호기심은 스트레스 상황을 위협이 아닌 도전으로 보게 하고, 어려움에 대해 더 솔직하게 말하고, 새로운 접근법을 시도하게 한다.`,
+   ans:2, opts:['어려운 상황을 해결하려면 다양한 전략을 사용해야 한다.','호기심은 스트레스에 덜 방어적으로 반응하게 하여 어려운 상황에 도움이 된다.','부정적 감정을 솔직히 표현하면 인간관계가 개선된다.','창의적 문제 해결을 위해서는 충분한 준비가 필요하다.','스트레스를 줄이기 위해 정기적인 휴식을 취해야 한다.']},
+  {id:'t11',num:'11',key:'vegetarian mainstream + health + animal rights + environmental',dir:'채식의 여러 동기',
+   title:'채식주의의 다양한 이유 (P67)',
+   en:`Vegetarian eating is moving into the mainstream as more and more young adults say no to meat, poultry, and fish. According to the American Dietetic Association, vegetarian diets are healthful, nutritionally adequate, and provide health benefits in the prevention and treatment of certain diseases. But health concerns are not the only reason young adults give for changing their diets. Some make the choice out of concern for animal rights. When faced with statistics about animals raised in confined conditions, many feel compelled to stop eating meat. Others are motivated by environmental concerns, particularly by how much water and grain are needed to raise livestock.`,
+   kr:`채식 식이가 점점 더 많은 젊은 성인들이 고기·가금류·생선을 거부하면서 주류로 이동하고 있다. 채식 식이는 건강하고 영양적으로 충분하다. 하지만 건강만이 유일한 이유는 아니다. 동물권 우려, 공장식 축산 통계에 충격받아 고기를 끊는 경우, 가축 사육에 필요한 물과 곡물 등 환경적 이유도 있다.`,
+   ans:5, opts:['채식은 균형 잡힌 영양 섭취를 위해 전문가의 지도가 필요하다.','환경 보호를 위해 채식을 의무화하는 정책이 필요하다.','채식 식품 산업의 성장이 전통 축산업에 위협이 되고 있다.','채식주의자들은 건강보다 윤리적 이유를 더 중시한다.','채식주의를 선택하는 이유는 건강, 동물권, 환경 등 다양하다.']},
+  {id:'t12',num:'12',key:'brain circuits → strengthen through practice → train brain',dir:'뇌는 훈련을 통해 변한다',
+   title:'뇌 훈련의 가능성 (P68)',
+   en:`We used to think that the brain never changed, but according to neuroscientist Richard Davidson, we now know that specific brain circuits grow stronger through regular practice. He explains, "Well-being is fundamentally no different than learning to play the cello. If one practices the skills of well-being, one will get better at it." What this means is that you can actually train your brain to become more grateful, relaxed, or confident, by repeating experiences that evoke gratitude, relaxation, or confidence. Your brain is shaped by the thoughts you repeat. The more neurons that fire together, the more they wire together.`,
+   kr:`우리는 뇌가 절대 변하지 않는다고 생각했다. 하지만 신경과학자 Richard Davidson에 따르면 특정 뇌 회로는 규칙적인 연습을 통해 강해진다. "웰빙은 첼로를 배우는 것과 근본적으로 다르지 않다. 웰빙 기술을 연습하면 더 나아질 것이다." 이는 감사·이완·자신감을 불러일으키는 경험을 반복함으로써 뇌를 훈련할 수 있다는 뜻이다.`,
+   ans:3, opts:['인간의 성격은 타고나며 훈련을 통해 쉽게 변하지 않는다.','신경과학의 발전이 뇌 관련 질환 치료에 혁신을 가져왔다.','뇌는 훈련과 반복을 통해 긍정적인 방향으로 변화할 수 있다.','명상은 뇌 활동을 향상시키는 가장 효과적인 방법이다.','전문 음악 교육이 아동의 인지 발달에 긍정적인 영향을 미친다.']},
+  {id:'t13',num:'13',key:'touch → product preference → high need for touch → catalog disadvantage',dir:'촉감이 소비자 구매에 영향을 준다',
+   title:'촉감과 소비 행동 (P69)',
+   en:`Although individual preferences vary, touch is an important aspect of many products. Consumers like some products because of their feel. Some consumers buy skin creams and baby products for their soothing effect on the skin. In fact, consumers who have a high need for touch tend to like products that provide this opportunity. When considering products with material properties, such as clothing, carpeting, or furniture, these consumers have a more difficult time evaluating the product when it is presented through a website or catalog, because they are not able to touch the product.`,
+   kr:`개인적 선호가 다양하지만, 촉감은 많은 제품에서 중요한 측면이다. 소비자들은 촉감 때문에 제품을 좋아하기도 한다. 피부 크림은 피부의 진정 효과로 구매된다. 촉감에 대한 욕구가 높은 소비자는 이 기회를 제공하는 제품을 더 좋아한다. 웹사이트나 카탈로그를 통해 제품을 평가할 때 이런 소비자들은 더 어려움을 겪는다.`,
+   ans:1, opts:['제품의 촉감은 소비자의 구매 결정에 영향을 미친다.','온라인 쇼핑의 발달로 제품의 촉감 중요성이 줄어들었다.','소비자들은 제품의 기능보다 외관을 더 중요하게 여긴다.','촉각 마케팅은 주로 고급 브랜드에서만 효과적이다.','디지털 기술을 통해 온라인에서도 촉감을 재현할 수 있다.']},
+  {id:'t14',num:'14',key:'compassion → practice → habit → simple acts + sacrifice',dir:'자비는 의식적 연습을 통해 습관이 된다',
+   title:'자비 실천 (P70)',
+   en:`Like anything else involving effort, compassion takes practice. We have to work at getting into the habit of standing with others in their time of need. Sometimes offering help is a simple matter that does not take us far out of our way—remembering to speak a kind word to someone who is down, or spending an occasional Saturday morning volunteering. At other times, helping involves some real sacrifice. "A bone to the dog is not charity," Jack London observed. "Charity is the bone shared with the dog when you are just as hungry as the dog."`,
+   kr:`노력이 필요한 다른 것들처럼, 자비도 연습이 필요하다. 타인의 어려운 시간에 함께하는 습관을 길러야 한다. 때로는 힘든 사람에게 친절한 말을 건네거나 자원봉사하는 것처럼 간단한 일이다. 다른 때는 진짜 희생이 필요하다. "개에게 뼈를 주는 것은 자선이 아니다. 자선은 당신도 개만큼 배고플 때 개와 뼈를 나누는 것이다."`,
+   ans:2, opts:['진정한 자비는 대가를 바라지 않는 일방적인 희생이다.','자비심은 타고난 본능이 아니라 의식적인 노력으로 발전시킬 수 있다.','자원봉사 활동이 지역 사회의 문제를 효과적으로 해결한다.','현대 사회에서 자비심이 점점 부족해지고 있다.','자비를 표현하는 방식은 문화에 따라 크게 다르다.']},
+  {id:'t15',num:'15',key:'play → physical abilities + social skills + personality traits',dir:'놀이는 신체·사회·정서 발달의 훈련장',
+   title:'놀이의 기능 (P71)',
+   en:`Animals as well as humans engage in play activities. In animals, play has long been seen as a way of learning and practicing skills necessary for future survival. In children, too, play has important functions during development. From its earliest beginnings in infancy, play is a way children learn about the world and their place in it. Children's play serves as a training ground for developing physical abilities, social skills, and personality traits that will be important in adulthood—competing, cooperating, leading, and following.`,
+   kr:`동물과 인간 모두 놀이 활동을 한다. 동물에게 놀이는 오래전부터 미래 생존에 필요한 기술을 학습하고 연습하는 방법으로 여겨져 왔다. 아이들에게도 놀이는 발달 과정에서 중요한 기능을 한다. 영아기부터 놀이는 아이들이 세상과 그 안에서 자신의 위치를 배우는 방법이다. 아이들의 놀이는 신체 능력, 사회적 기술, 성격 특성을 발달시키는 훈련장 역할을 한다.`,
+   ans:4, opts:['아이들은 공식적인 교육보다 자유로운 놀이에서 더 많이 배운다.','현대 아이들은 스크린 중독으로 인해 야외 활동이 감소했다.','부모의 지도 하에 이루어지는 놀이가 발달에 더 효과적이다.','놀이는 아이들의 신체적, 사회적, 정서적 발달에 중요한 역할을 한다.','규칙이 있는 게임이 자유 놀이보다 사회성 발달에 더 도움이 된다.']},
+  {id:'t16',num:'16',key:'renewable energy → own consequences → hydropower/solar/wind each has impact',dir:'재생에너지도 자체적 환경 영향이 있다',
+   title:'재생에너지의 부작용 (P72)',
+   en:`The use of renewable sources of energy to produce electricity has increasingly been encouraged as a way to harmonize the need to secure electricity supply with environmental protection objectives. But the use of renewable sources also comes with its own consequences, which require consideration. Hydropower can affect aquatic ecosystems and sometimes produces greenhouse gas emissions from reservoirs. Solar panels require rare materials. Wind turbines can cause visual pollution and affect bird populations. Biomass can produce emissions comparable to fossil fuels if not managed carefully.`,
+   kr:`재생 가능 에너지원을 이용한 전기 생산은 전력 공급 안정성과 환경 보호라는 목표를 조화시키는 방법으로 점점 더 장려되고 있다. 하지만 재생에너지 사용도 고려가 필요한 자체적인 결과들을 수반한다. 수력은 수생 생태계에 영향을 줄 수 있고, 태양광 패널은 희귀 물질을 필요로 하며, 풍력 터빈은 시각적 공해와 조류에 영향을 줄 수 있다.`,
+   ans:3, opts:['재생에너지는 화석 연료를 완전히 대체할 수 있는 최선의 방법이다.','정부의 지원 없이는 재생에너지 산업이 발전하기 어렵다.','재생에너지도 고유한 환경적 영향이 있어 신중한 고려가 필요하다.','재생에너지 기술 개발에 더 많은 투자가 이루어져야 한다.','재생에너지는 경제적 비용이 많이 들어 효율적이지 않다.']},
+  {id:'t17',num:'17',key:'mountains → glaciers/water transport → smaller → coast',dir:'대부분의 모래는 산에서 온다',
+   title:'모래의 기원 (P73)',
+   en:`While some sand is formed in oceans from things like shells and rocks, most sand is made up of tiny bits of rock that came all the way from the mountains! But that trip can take thousands of years. Glaciers, wind, and flowing water help move the rocky bits along, with the tiny travelers getting smaller and smaller as they go. If they're lucky, a river may give them a lift all the way to the coast. Once the rocks are small enough to be called sand, they're moved around by the wind, water, or ice to form sandy beaches, deserts, and dunes.`,
+   kr:`일부 모래는 조개껍데기와 암석으로부터 바다에서 형성되지만, 대부분의 모래는 산에서 온 작은 암석 조각들로 이루어진다. 하지만 그 여정은 수천 년이 걸릴 수 있다. 빙하, 바람, 흐르는 물이 암석 조각들을 이동시키며 점점 작아진다. 운이 좋으면 강이 해안까지 태워다 준다.`,
+   ans:2, opts:['해안 모래의 양은 기후 변화로 인해 점점 감소하고 있다.','대부분의 모래는 산의 암석이 오랜 세월에 걸쳐 이동·분해된 것이다.','사막 모래와 해변 모래는 서로 다른 성분으로 이루어진다.','모래 자원의 부족이 건설 산업에 심각한 위기를 초래하고 있다.','빙하가 녹으면서 해안으로 유입되는 모래의 양이 늘어난다.']},
+  {id:'t18',num:'18',key:'tree rings → age + climate → wider(warm/wet) thinner(cold/dry)',dir:'나이테가 과거 기후를 기록한다',
+   title:'나이테와 기후 기록 (P74)',
+   en:`If you've ever seen a tree stump, you probably noticed that the top of the stump had a series of rings. These rings can tell us how old the tree is, and what the weather was like during each year of the tree's life. Because trees are sensitive to local climate conditions such as rain and temperature, they give scientists some information about that area's local climate in the past. Tree rings usually grow wider in warm, wet years and are thinner in years when it is cold and dry. If the tree has experienced stressful conditions, like drought, then tree rings can show this.`,
+   kr:`나무 밑동을 본 적 있다면 일련의 고리들을 보았을 것이다. 이 고리들은 나무의 나이와 매년의 날씨를 알려줄 수 있다. 나무는 지역 기후 조건에 민감해 과거의 지역 기후에 대한 정보를 제공한다. 나이테는 따뜻하고 습한 해에 더 넓게 자라고 춥고 건조한 해에는 더 얇다. 가뭄 같은 스트레스 조건을 경험했다면 나이테에 나타난다.`,
+   ans:1, opts:['나이테는 기후 변화 연구에 있어 과거 기후 정보를 제공한다.','나무의 나이를 알려면 나이테보다 DNA 분석이 더 정확하다.','열대 지방의 나무는 나이테가 형성되지 않는다.','오래된 나무일수록 기후 변화에 더 취약하다.','나이테의 두께는 기온보다 강수량에 더 영향을 받는다.']},
+  {id:'t19',num:'19',key:'social lies → self-interest + other interest + smooth relations',dir:'사회적 거짓말은 관계 유지에 기능적 역할을 한다',
+   title:'사회적 거짓말의 기능 (P75)',
+   en:`Social relationships benefit from people giving each other compliments now and again because people like to be liked and like to receive compliments. In that respect, social lies such as making deceptive but flattering comments ("I like your new haircut.") may benefit mutual relations. Social lies are told for psychological reasons and serve both self-interest and the interest of others. They serve self-interest because liars may gain satisfaction when their lies please other people, or because by telling such lies they avoid awkward social situations. They serve the interest of others because the lies can protect the other's feelings or self-esteem.`,
+   kr:`사람들이 서로 칭찬을 주고받는 것은 사회적 관계에 유익하다. 그런 점에서 "머리 잘랐네, 좋다"와 같은 기만적이지만 아첨하는 말 같은 사회적 거짓말은 상호 관계에 유익할 수 있다. 사회적 거짓말은 심리적 이유로 하며 자기 이익과 타인의 이익 모두에 봉사한다. 거짓말로 상대를 기쁘게 해 만족감을 얻거나 어색한 상황을 피하거나, 타인의 감정과 자존감을 보호한다.`,
+   ans:5, opts:['진실을 말하는 것이 관계를 발전시키는 유일한 방법이다.','아첨은 상대방을 조종하기 위한 부정직한 행동이다.','칭찬은 반드시 진심에서 우러나와야 효과가 있다.','사람들은 자신의 이익을 위해 거짓말을 하는 경향이 있다.','사회적 거짓말은 자신과 타인의 이익을 위해 인간관계에 긍정적으로 작용한다.']},
+];
+
+function renderTopics6to19() {
+  try {
+  let h = '';
+    topics6to19.forEach(p => {
+      const ans = p.ans;
+      h += `
+      <div class="pcard" id="${p.id}">
+        <div class="pmeta"><span class="pid">TOPIC-${p.num} · ${p.title}</span><span class="qbadge qb-topic">주제</span></div>
+        <div class="pbody">
+          <div class="pcol-en"><div class="en-text">${p.en}</div></div>
+          <div class="pcol-kr"><div class="kr-text">${p.kr}
+            <div class="topic-kd">
+              <div class="kd-side kd-key"><span class="kd-lbl">Topic</span><div class="kd-content">${p.key.split('→')[0]}</div></div>
+              <div class="kd-side kd-dir"><span class="kd-lbl">Direction</span><div class="kd-content">${p.dir}</div></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="qbox">
+          <span class="qbox-type">다음 글의 주제로 가장 적절한 것은?</span>
+          <ul class="opts">
+            ${p.opts.map((o,i)=>`<li class="opt" onclick="sel(this,'${i+1===ans?'correct':'wrong'}')" ><span class="on">${['①','②','③','④','⑤'][i]}</span>${o}</li>`).join('')}
+          </ul>
+          <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+          <div class="ans-reveal"><strong>정답 ${['①','②','③','④','⑤'][ans-1]}</strong> — ${p.dir}<br>Key: ${p.key}</div>
+        </div>
+      </div>`;
+    });
+    (function(){var _e=document.getElementById('topics-rest-anchor');if(_e){_e.outerHTML=h;}})()
+  } catch(e) { console.warn("Render error:", e); }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  try { renderTopics6to19(); } catch(e) { console.warn("renderTopics6to19 error:", e); }
+});</script>
+<div id="topics-rest-anchor"></div>
+</section>
+
+
+<!-- ══ 순서 O01·O06-O09 추가 ══ -->
+<section class="page" id="orders-rest">
+<div class="sec-head" style="margin-top:0">
+  <div class="sec-num">Order 01·06–09 · 순서 추가 5개</div>
+  <h2>구석기 → 정착 · 청소년 뇌 · 안면인식 · 건축 태도 · 음악과 도덕</h2>
+</div>
+<script>
+const ordersExtra = [
+  {id:'o01a',num:'01',title:'구석기에서 정착 생활로 (P77)',
+   given:`In the Old Stone Age, small bands of 20 to 60 people wandered from place to place in search of food. Once people began farming, they could settle down near their farms.`,
+   blocks:{
+     A:`While some workers grew crops, others were free to do other things. People began to develop skills such as making tools or pottery. These skills could then be used to trade.`,
+     B:`The towns and villages that formed were larger than the wandering bands that had gone before. This meant that more people were available to carry out the same task. So towns began to use division of labor.`,
+     C:`A farmer could trade grain for a pot, and a potter could trade a pot for grain. As a result, many people specialized in one type of work.`
+   },
+   answer:'(B)-(A)-(C)',
+   ans_idx:3,
+   opts:['(A)-(B)-(C)','(A)-(C)-(B)','(B)-(A)-(C)','(B)-(C)-(A)','(C)-(A)-(B)'],
+   reason:`(B): "towns and villages that formed" = 도입부 정착 시작을 지시. (A): towns → division of labor → "some workers grew crops, others..." = (B)의 분업 구체화. (C): trade 예시 = (A)의 결과.`},
+  {id:'o06',num:'06',title:'청소년 뇌 — 전두엽 vs 변연계 (P83)',
+   given:`The adolescent brain is not fully developed until its early twenties. This means the way the adolescents' decision-making circuits integrate and process information may put them at a disadvantage.`,
+   blocks:{
+     A:`On the other hand, the limbic system matures earlier, playing a central role in processing emotional responses. Because of its earlier development, it is more likely to influence decision-making. Decision-making in the adolescent brain is led by emotional factors more than the perception of consequences.`,
+     B:`The prefrontal cortex, which handles planning and impulse control, is one of the last regions to mature. It is not fully functional until the mid-twenties.`,
+     C:`This imbalance between the emotional limbic system and the still-developing prefrontal cortex helps explain why teenagers often struggle to evaluate the long-term consequences of their actions before acting.`
+   },
+   answer:'(B)-(A)-(C)',
+   ans_idx:3,
+   opts:['(A)-(B)-(C)','(A)-(C)-(B)','(B)-(A)-(C)','(B)-(C)-(A)','(C)-(A)-(B)'],
+   reason:`(B): "prefrontal cortex... last to mature" = 도입부 미발달의 구체적 영역 설명. (A): "On the other hand" = (B)와 대조. 변연계 먼저 성숙. (C): "This imbalance" = (B)+(A) 전체를 지시하며 결론 도출.`},
+  {id:'o07',num:'07',title:'안면인식 AI의 한계와 해결책 (P84)',
+   given:`Despite the remarkable progress in deep-learning based facial recognition, they still have limitations. These limitations relate to the database used in the learning stage.`,
+   blocks:{
+     A:`To counteract this problem, researchers have developed models for face aging or digital de-aging. It is used to compensate for the differences in facial characteristics, which appear over a given time period.`,
+     B:`If the selected database does not contain enough instances, or if the images are not sufficiently varied, the model may not work well on faces it has not been trained on.`,
+     C:`Another limitation involves changes in facial features over time. When a system enrolls a person at a young age, it may fail to recognize the same person decades later due to natural aging.`
+   },
+   answer:'(B)-(C)-(A)',
+   ans_idx:4,
+   opts:['(A)-(B)-(C)','(A)-(C)-(B)','(B)-(A)-(C)','(B)-(C)-(A)','(C)-(A)-(B)'],
+   reason:`(B): "If the database does not contain enough..." = 도입부 limitation 직접 구체화. (C): "Another limitation" = 추가 문제 제시. (A): "To counteract this problem" = (C)의 문제에 대한 해결책.`},
+  {id:'o08',num:'08',title:'건축에 대한 새로운 태도 (P85)',
+   given:`Toward the end of the 19th century, a new architectural attitude emerged. Industrial architecture was ugly and inhuman; past styles had more to do with pretension than what people needed.`,
+   blocks:{
+     A:`But they supplied people's needs perfectly and, at their best, had a beauty that came from the craftsman's skill and the rootedness of the house in its locality.`,
+     B:`Instead of these approaches, why not look at the way ordinary country builders worked in the past? They developed their craft skills over generations, demonstrating mastery of their tools and materials.`,
+     C:`These builders did not follow any of the fashionable architectural styles of their time. Their houses were simple, with whitewashed walls and small windows.`
+   },
+   answer:'(B)-(C)-(A)',
+   ans_idx:4,
+   opts:['(A)-(B)-(C)','(A)-(C)-(B)','(B)-(A)-(C)','(B)-(C)-(A)','(C)-(A)-(B)'],
+   reason:`(B): "Instead of these approaches" = 도입부 industrial/pretension 비판 후 대안 제시. (C): "These builders" = (B)의 ordinary country builders 지시. (A): "But they" = (C)의 builders → 역전(단순하지만 아름답다).`},
+  {id:'o09',num:'09',title:'음악과 도덕 — 좋은 음악 vs 나쁜 음악 (P86)',
+   given:`Robert Schumann once said, "The laws of morals are those of art." What the great man is saying here is that there is good music and bad music.`,
+   blocks:{
+     A:`It's the same with performances: a bad performance isn't necessarily the result of incompetence. Some of the worst performances occur when the performers, no matter how accomplished, are thinking more of themselves than of the music they're playing.`,
+     B:`The greatest music, even if it's tragic in nature, takes us to a world higher than ours; somehow the beauty uplifts us. Bad music degrades the experience; it uses cheap tricks to appeal to our lower instincts.`,
+     C:`A good performance, therefore, is one in which the musicians dedicate themselves honestly to the music. They try to communicate what the composer intended, with skill and humility, subordinating their ego to the work.`
+   },
+   answer:'(B)-(A)-(C)',
+   ans_idx:3,
+   opts:['(A)-(B)-(C)','(A)-(C)-(B)','(B)-(A)-(C)','(B)-(C)-(A)','(C)-(A)-(B)'],
+   reason:`(B): 좋은/나쁜 음악의 차이 설명 = 도입부(좋은/나쁜 음악 존재) 직접 상술. (A): "It's the same with performances" = (B)의 음악 원리를 연주로 확장. (C): "therefore" = (A)+(B)의 결론 = 좋은 연주의 정의.`},
+];
+
+function renderOrdersExtra() {
+  try {
+  let h = '';
+    ordersExtra.forEach(p => {
+      const ans = p.ans_idx;
+      h += `
+      <div class="pcard" id="${p.id}">
+        <div class="pmeta"><span class="pid">ORDER-${p.num} · ${p.title}</span><span class="qbadge qb-order">순서배열</span></div>
+        <div style="padding:16px">
+          <div class="given-passage">${p.given}</div>
+          <div class="order-grid">
+            <div class="oblock"><span class="oblock-lbl">A</span><div class="oblock-text">${p.blocks.A}</div></div>
+            <div class="oblock"><span class="oblock-lbl">B</span><div class="oblock-text">${p.blocks.B}</div></div>
+            <div class="oblock"><span class="oblock-lbl">C</span><div class="oblock-text">${p.blocks.C}</div></div>
+          </div>
+          <div style="font-size:12.5px;padding:10px;background:rgba(92,46,139,.06);border:1px solid rgba(92,46,139,.2);margin-top:8px;line-height:1.7">
+            <strong style="color:var(--P4)">순서 결정 논리:</strong> ${p.reason}
+          </div>
+        </div>
+        <div class="qbox">
+          <span class="qbox-type">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</span>
+          <ul class="opts">
+            ${p.opts.map((o,i)=>`<li class="opt" onclick="sel(this,'${i+1===ans?'correct':'wrong'}')" ><span class="on">${['①','②','③','④','⑤'][i]}</span>${o}</li>`).join('')}
+          </ul>
+          <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+          <div class="ans-reveal"><strong>정답 ${p.opts[ans-1]}</strong><br>${p.reason}</div>
+        </div>
+      </div>`;
+    });
+    (function(){var _e=document.getElementById('orders-rest-anchor');if(_e){_e.outerHTML=h;}})()
+  } catch(e) { console.warn("Render error:", e); }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  try { renderOrdersExtra(); } catch(e) { console.warn("renderOrdersExtra error:", e); }
+});</script>
+<div id="orders-rest-anchor"></div>
+</section>
+
+
+<!-- ══ 삽입 I01·I06-I13 추가 ══ -->
+<section class="page" id="inserts-rest">
+<div class="sec-head" style="margin-top:0">
+  <div class="sec-num">Insert 01·06–13 · 삽입 추가 8개</div>
+  <h2>게임 세계 · 일가정 · 보완재 · 작물 다양성 · 쿠바 야구 · 생물다양성 · 밤하늘 · 맹인의 인식</h2>
+</div>
+<script>
+const insertsExtra = [
+  {id:'i01',num:'01',title:'게임 세계에서의 행동 (P88)',
+   given:`The difference is that the action in the game world can only be explored through the virtual bodily space of the avatar.`,
+   body:`A video game has its own model of reality, internal to itself and separate from the player's external reality, the player's bodily space and the avatar's bodily space. ( ① ) The avatar's bodily space, the potential actions of the avatar in the game world, is the only way in which the player perceives the game world. ( ② ) In this way, the avatar's bodily space is made to feel like the player's own body by the very act of perception. ( ③ ) A player can explore many rooms in the game, fight many creatures, but all of these actions are limited to what is possible within the game's own internal logic. ( ④ ) The player's hands, for example, remain in the real world throughout. ( ⑤ )`,
+   answer:2, hint:`"explored through the virtual bodily space of the avatar" = ②앞 avatar의 bodily space가 유일한 지각 수단임을 설명 완료 후 → 삽입. ③의 "In this way"가 삽입 문장+②를 받는 지시어.`},
+  {id:'i06',num:'06',title:'일·가정 역할 통합 (P93)',
+   given:`Other individuals prefer integrating work and family roles all day long.`,
+   body:`Boundaries between work and home are blurring as portable digital technology makes it increasingly possible to work anywhere, anytime. Individuals differ in how they like to manage their time to meet work and outside responsibilities. ( ① ) Some people prefer to separate or segment roles so that boundary crossings are minimized. ( ② ) For example, these people might keep separate email accounts for work and family and try to conduct work at the office and personal activities at home. ( ③ ) For example, these individuals might trade work messages with colleagues while watching their child's soccer game or monitor their work email during a family dinner. ( ④ ) Still others are happy with a combination of the two strategies, shifting their approach as demands from work or family change. ( ⑤ )`,
+   answer:3, hint:`"Other individuals" = ②의 'Some people prefer to segment' 뒤에 대조 추가. ③앞: 분리형 설명 완료 → 통합형(주어진 문장) 자연스럽게 삽입. ④의 "these individuals" = 삽입 문장의 integrating 사람들 지시.`},
+  {id:'i07',num:'07',title:'보완재 — 완전 보완재의 조건 (P94)',
+   given:`However, do not assume that a product is perfectly complementary, as customers may not be completely locked in to the product.`,
+   body:`A "complementary good" is a product that is often consumed alongside another product. ( ① ) For example, popcorn is a complementary good to a movie, while a travel pillow is a complementary good for a long plane journey. ( ② ) When the popularity of a product rises, the demand for its complementary good also rises, providing a steady stream of demand. ( ③ ) For instance, a motorist who drives a gasoline car is currently a consumer of gasoline, but could switch to an electric car—meaning that they are not permanently locked in. ( ④ ) In other cases, the complementary relationship is so strong that the goods become almost inseparable, like lamps and light bulbs. ( ⑤ )`,
+   answer:3, hint:`"However" = 앞의 보완재 관계의 긍정적 측면(수요 상승) 완료 후 역접. ③앞: "steady stream of demand"가 보완재의 이점을 설명 → "However, do not assume..." 삽입 → ④의 motorist 예시가 '잠겨있지 않음' 구체화.`},
+  {id:'i08',num:'08',title:'작물 다양성 감소의 위험 (P95)',
+   given:`Specifically, a single disease or a single period of unusual weather could devastate an entire harvest.`,
+   body:`The decline in the diversity of our food is an entirely human-made process. The biggest loss of crop diversity came in the decades following the Second World War. ( ① ) In an attempt to save millions from extreme hunger, crop scientists found ways to produce grains such as rice and wheat on an enormous scale. ( ② ) And thousands of traditional varieties were replaced by a few select breeds that grew spectacularly well and produced huge yields. ( ③ ) Leaving the contribution of that strategy to one side, the danger of creating more uniform crops is that they are more at risk when it comes to disasters. ( ④ ) If crops are genetically identical, a single threat can spread through them all with no natural resistance. ( ⑤ )`,
+   answer:4, hint:`"Specifically" = ③의 "more at risk when it comes to disasters"를 구체화. ③앞은 위험의 일반적 언급, ④뒤는 유전적 동일성의 취약점 설명. 삽입 후 ④→⑤가 자연스러운 인과 연결.`},
+  {id:'i09',num:'09',title:'쿠바 야구의 부흥과 쇠퇴 (P96)',
+   given:`Not only were their athletic talents clearly superior, but the Cubans appeared to intimidate their opponents with their bright uniforms before a single pitch was thrown.`,
+   body:`Between 1940 and 2000, Cuba ruled the world baseball scene. They won 25 of the first 28 World Cups and 3 of 5 Olympic Games. ( ① ) The Cubans were known for wearing uniforms covered in red from head to toe, a strong contrast to the more conservative North American style featuring grey or white pants. ( ② ) A few years ago, Cuba altered that uniform style, modernizing it and perhaps conforming to other countries' style; interestingly, the national team has declined since that time. ( ③ ) Perhaps the team that once intimidated opponents through their bright appearance and exceptional talent lost an important psychological edge when they abandoned their identity. ( ④ ) This story serves as a reminder that sometimes what seems like a superficial aspect of competition—the uniform—can have a deeper connection to team identity and performance. ( ⑤ )`,
+   answer:2, hint:`①뒤: 빨간 유니폼 소개 완료. 삽입 문장("athletic talents + intimidate") = ①뒤 유니폼 효과를 재능+심리 측면으로 상술. ③의 "altered that uniform style"이 삽입 문장의 상황을 배경으로 함.`},
+  {id:'i10',num:'10',title:'생물 다양성의 보호 기능 (P97)',
+   given:`But, when there is biodiversity, the effects of a sudden change are not so dramatic.`,
+   body:`When an ecosystem is biodiverse, wildlife have more opportunities to obtain food and shelter. Different species react and respond to changes in their environment differently. ( ① ) For example, imagine a forest with only one type of plant in it, which is the only source of food and habitat for the entire forest food web. ( ② ) Now, there is a sudden dry season and this plant dies. ( ③ ) Plants, animals, and other organisms that rely on this species are also likely to die, and the entire ecosystem could collapse. ( ④ ) Plants and animals can move onto other food sources and habitats, meaning that the ecosystem is no longer at death's door. ( ⑤ )`,
+   answer:4, hint:`③~④: 단일 종 소멸 → 생태계 붕괴 시나리오(비다양성 결과) 완료. 삽입("but biodiversity → not dramatic") = ④뒤에서 대조 도입. ⑤의 "Plants and animals can move onto other food sources" = 삽입의 구체적 이유.`},
+  {id:'i11',num:'11',title:'밤하늘과 문명 — 다양한 연결 (P98)',
+   given:`Those narratives became embedded in the social and cultural identities of many generations.`,
+   body:`Since the dawn of civilization, our ancestors created myths and told legendary stories about the night sky. We are connected to the night sky in many ways. ( ① ) It has always inspired people to wonder and to imagine. ( ② ) Elements of those narratives became a shared language across communities. ( ③ ) On a practical level, the night sky helped past generations to keep track of time, navigate the land and sea, and develop the first calendars that were essential for seasonal gathering and agriculture. ( ④ ) Even today, the night sky plays an important role for many cultures in remote areas who use it for navigation and to keep track of time. ( ⑤ )`,
+   answer:2, hint:`①뒤: "inspired people to wonder and imagine" = 신화·전설 창작의 동기 설명. 삽입("narratives became embedded in identities") = ②앞에서 그 동기의 결과. ③의 "Elements of those narratives became a shared language" = 삽입의 확장.`},
+  {id:'i13',num:'13',title:'맹인의 세계 인식 (P100)',
+   given:`But, a blind person will associate the same friend with a unique combination of experiences from their nonvisual senses that act to represent that friend.`,
+   body:`Humans born without sight are not able to collect visual experiences, so they understand the world entirely through their other senses. ( ① ) As a result, people with blindness at birth develop an amazing ability to understand the world through the collection of experiences and memories of things they have previously encountered. ( ② ) For example, a sighted person may recognize a friend primarily by their face. ( ③ ) Of course, the sighted person also has other sensory memories of their friend, but the face is the dominant representation. ( ④ ) Research has shown that the dreams of people who were born blind are just as vivid as those of sighted people, and that they construct their dream world entirely from these nonvisual memories. ( ⑤ )`,
+   answer:4, hint:`③뒤: 시각인(face 중심 인식) 설명 완료. 삽입("blind → nonvisual combination") = ③뒤 대조. ④앞 "sighted person also has other sensory memories, but face is dominant" = 삽입을 위한 Concession. ⑤의 dreams = 삽입 문장의 nonvisual 경험의 결과.`},
+];
+
+function renderInsertsExtra() {
+  try {
+  let h = '';
+    insertsExtra.forEach(p => {
+      const ans = p.answer;
+      const nums = ['①','②','③','④','⑤'];
+      h += `
+      <div class="pcard" id="${p.id}">
+        <div class="pmeta"><span class="pid">INSERT-${p.num} · ${p.title}</span><span class="qbadge qb-ins">문장삽입</span></div>
+        <div style="padding:16px 20px 0">
+          <div class="given-sent">${p.given}</div>
+          <div class="en-text" style="padding-bottom:12px;line-height:2.2">${p.body}</div>
+          <div style="font-size:12.5px;padding:10px;background:rgba(139,92,46,.07);border:1px solid rgba(139,92,46,.25);margin-bottom:12px;line-height:1.7">
+            <strong style="color:var(--P5)">삽입 힌트:</strong> ${p.hint}
+          </div>
+        </div>
+        <div class="qbox" style="margin:0 20px 20px">
+          <span class="qbox-type">주어진 문장이 들어가기에 가장 적절한 곳은?</span>
+          <ul class="opts">
+            ${nums.map((n,i)=>`<li class="opt" onclick="sel(this,'${i+1===ans?'correct':'wrong'}')" ><span class="on">${n}</span></li>`).join('')}
+          </ul>
+          <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+          <div class="ans-reveal"><strong>정답 ${nums[ans-1]}</strong> — ${p.hint}</div>
+        </div>
+      </div>`;
+    });
+    (function(){var _e=document.getElementById('inserts-rest-anchor');if(_e){_e.outerHTML=h;}})()
+  } catch(e) { console.warn("Render error:", e); }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  try { renderInsertsExtra(); } catch(e) { console.warn("renderInsertsExtra error:", e); }
+});</script>
+<div id="inserts-rest-anchor"></div>
+</section>
+
+</body>
+</html>
